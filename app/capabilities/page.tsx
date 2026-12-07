@@ -69,7 +69,7 @@ const processCapabilities: Array<{
       },
       {
         process: "Machining centres",
-        capability: "Vertical, up to 600 × 450 × 400 mm travel; horizontal, 400 × 400 mm pallet",
+        capability: "Vertical, up to 800 × 450 × 500 mm travel; horizontal, 400 × 400 mm pallet",
         machines: "6 BFW Agni BMV 45 VMCs, Chiron FZ 12 W, Leadwell; Famup M400 HMC",
       },
       {

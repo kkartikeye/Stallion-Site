@@ -14,7 +14,7 @@ export const siteConfig = {
   url: "https://www.stallionautoparts.com",
   phone: "+91 9415086430",
   phoneHref: "+919415086430",
-  email: "bharat@stallionautoparts.com",
+  email: "info@stallionautoparts.com",
   plants: [
     {
       name: "Head Office and Plant 1",

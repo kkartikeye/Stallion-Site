@@ -30,7 +30,8 @@ function createSubmissionReference() {
 
   return `SAP-${stamp}-${suffix}`;
 }
-const defaultContactRecipient = "stallionauto1@gmail.com";
+// CONTACT_FORM_TO_EMAIL overrides this in the deployment settings.
+const defaultContactRecipient = siteConfig.email;
 
 function getFieldValue(formData: FormData, key: string) {
   const value = formData.get(key);

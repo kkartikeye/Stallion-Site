@@ -133,9 +133,9 @@ const services: CapabilityService[] = [
     tabLabel: "Coating & Finishing",
     title: "Surface finishing and coating support",
     description:
-      "Supports final-part requirements where finish, coating, corrosion resistance, or supplied surface condition are part of the delivered specification.",
+      "Phosphating and tempering are done in-house. Powder coating and plating are arranged through partner processors, so the part arrives in the finish your drawing specifies.",
     bullets: [
-      "Supports polished, powder-coated, nickel-plated, and superfinished components",
+      "Phosphating in-house; powder coating and nickel plating through partner processors",
       "Relevant for steering arms, gear shift levers, stainless steel shafts, and housings",
       "Useful when the part must arrive ready for assembly or service use",
     ],
