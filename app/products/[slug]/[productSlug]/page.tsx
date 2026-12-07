@@ -67,9 +67,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
           { label: product.name },
         ]}
         description={product.description}
-        imageSrc={product.imageSrc}
-        imageAlt={product.imageAlt ?? product.name}
-        imageLegend={product.imageSrc ? family.eyebrow : undefined}
       />
 
       <section className="section-space">
@@ -83,17 +80,32 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </Link>
         </div>
 
-        <div className="container-site mt-8 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div>
-            <SectionHeading
-              eyebrow={family.eyebrow}
-              title={product.name}
-              description={product.description}
-            />
-          </div>
+        <div
+          className={`container-site mt-8 grid gap-8 lg:items-start ${
+            product.imageSrc ? "lg:grid-cols-[minmax(0,500px)_1fr]" : ""
+          }`}
+        >
+          {product.imageSrc ? (
+            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+              {/* Source photos are 500x500, so show them uncropped at native size. */}
+              <div className="relative aspect-square">
+                <Image
+                  src={product.imageSrc}
+                  alt={product.imageAlt ?? product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 500px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
+          ) : null}
 
           <div className="rounded-[1.8rem] border border-slate-200 bg-slate-50 p-5 sm:p-6">
-            <div className="grid gap-5 sm:grid-cols-2">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+              Key specifications
+            </h2>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {product.specs.map((spec) => (
                 <div key={spec.label}>
                   <div className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
@@ -107,22 +119,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           </div>
         </div>
-
-        {product.imageSrc ? (
-          <div className="container-site mt-10">
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
-              <div className="relative aspect-[4/3] bg-slate-100 sm:aspect-[16/8]">
-                <Image
-                  src={product.imageSrc}
-                  alt={product.imageAlt ?? product.name}
-                  fill
-                  sizes="(max-width: 1280px) 100vw, 1152px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        ) : null}
       </section>
 
       <section className="bg-slate-50 section-space">

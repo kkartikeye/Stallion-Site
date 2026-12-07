@@ -64,9 +64,9 @@ const processShowcaseImages: Array<{
     label: "In-House CNC Machine",
   },
   {
-    src: "https://images.unsplash.com/photo-1713371398484-cc4e4f6a262a?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&q=80&w=1800",
-    alt: "Close-up of CNC machining in process",
-    label: "Machining In Process",
+    src: "/images/shop-floor.png",
+    alt: "Operators working at machines on the Stallion Auto Parts shop floor",
+    label: "Machine Shop Floor",
   },
   {
     src: "/images/heat-processing.jpg",
@@ -101,6 +101,7 @@ export default function CapabilitiesPage() {
                   src={processShowcaseImages[0].src}
                   alt={processShowcaseImages[0].alt}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 55vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5 sm:p-6">
@@ -126,6 +127,7 @@ export default function CapabilitiesPage() {
                       src={image.src}
                       alt={image.alt}
                       fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
                       className={`${image.fit === "contain" ? "object-contain" : "object-cover"} ${
                         image.imageClassName ?? ""
                       }`}

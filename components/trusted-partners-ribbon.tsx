@@ -175,6 +175,8 @@ export function TrustedPartnersRibbon({
           {duplicatedPartners.map((partner, index) => (
             <div
               key={`${partner.name}-${index}`}
+              // The second copy only exists for the seamless loop.
+              aria-hidden={index >= partners.length ? true : undefined}
               className="flex h-20 w-[168px] shrink-0 items-center justify-center overflow-hidden rounded-[1.3rem] border border-slate-200 bg-white px-3 py-4 shadow-sm sm:h-28 sm:w-[220px] sm:rounded-[1.75rem] sm:px-6 sm:py-6"
             >
               <div
@@ -186,6 +188,7 @@ export function TrustedPartnersRibbon({
                   src={partner.logoSrc}
                   alt={`${partner.name} logo`}
                   fill
+                  sizes="(max-width: 640px) 120px, 180px"
                   draggable={false}
                   className={`pointer-events-none object-contain transition-transform ${partner.logoClassName ?? ""}`}
                 />

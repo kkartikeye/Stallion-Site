@@ -82,15 +82,15 @@ const executionPoints = [
 ];
 
 const qualityProcessImage = {
-  src: "https://images.pexels.com/photos/8956445/pexels-photo-8956445.jpeg?cs=srgb&dl=pexels-daniel-smyth-83914874-8956445.jpg&fm=jpg",
-  alt: "Close-up of CNC machining with coolant splashing during operation",
-  label: "Process Control In Action",
+  src: "/images/quality-gate2.png",
+  alt: "Operators at machining stations on the Stallion Auto Parts shop floor",
+  label: "Shop-Floor Process Control",
 };
 
-const cmmInspectionImage = {
-  src: "/images/cmm-machine-measuring-metal-shaft-600nw-2612456095 (1).webp",
-  alt: "CMM probe measuring a metal shaft during inspection",
-  label: "CMM Inspection",
+const productionImage = {
+  src: "/images/cnc machine floor.png",
+  alt: "CNC machining centre on the Stallion Auto Parts production floor",
+  label: "CNC Production",
 };
 
 export default function QualityPage() {
@@ -102,7 +102,6 @@ export default function QualityPage() {
         imageSrc="/images/shop-floor.jpg"
         imageAlt="Shop floor inside the Stallion Auto Parts manufacturing facility"
         imageClassName="object-cover object-center"
-        imageQuality={100}
         imageLegend="Shop Floor"
       />
 
@@ -166,6 +165,7 @@ export default function QualityPage() {
                 src={qualityProcessImage.src}
                 alt={qualityProcessImage.alt}
                 fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
                 className="object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5 sm:p-6">
@@ -179,14 +179,15 @@ export default function QualityPage() {
           <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
             <div className="relative min-h-[340px] bg-slate-100 sm:min-h-[440px] lg:min-h-[560px]">
               <Image
-                src={cmmInspectionImage.src}
-                alt={cmmInspectionImage.alt}
+                src={productionImage.src}
+                alt={productionImage.alt}
                 fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover object-center"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5">
                 <div className="inline-flex items-center rounded-full border border-white/15 bg-slate-950/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-100 backdrop-blur-sm">
-                  {cmmInspectionImage.label}
+                  {productionImage.label}
                 </div>
               </div>
             </div>

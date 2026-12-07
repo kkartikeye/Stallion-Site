@@ -256,6 +256,7 @@ export function CapabilityServices() {
                   src={active.imageSrc}
                   alt={active.imageAlt}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
                   className={`${active.imageFit === "contain" ? "object-contain" : "object-cover"} ${active.imageAnchor ?? "object-center"} ${active.imageScaleClassName ?? ""} ${active.imageBlendMode === "multiply" ? "mix-blend-multiply" : ""}`}
                 />
               </div>
