@@ -11,6 +11,7 @@ export type FinderProduct = {
   familySlug: string;
   productSlug: string;
   imageSrc?: string;
+  imageFit?: "contain" | "cover";
 };
 
 type ProductFinderProps = {
@@ -178,14 +179,20 @@ export function ProductFinder({ products }: ProductFinderProps) {
                     href={`/products/${product.familySlug}/${product.productSlug}`}
                     className="group card-lift flex items-center gap-4 border border-hairline bg-white p-3 pr-4"
                   >
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden bg-bone">
+                    <div
+                      className={`relative h-14 w-14 shrink-0 overflow-hidden ${
+                        product.imageFit === "contain" ? "bg-white" : "bg-bone"
+                      }`}
+                    >
                       {product.imageSrc ? (
                         <Image
                           src={product.imageSrc}
                           alt={product.name}
                           fill
                           sizes="56px"
-                          className="card-zoom-image object-cover"
+                          className={`card-zoom-image ${
+                            product.imageFit === "contain" ? "object-contain p-1" : "object-cover"
+                          }`}
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center text-haze">

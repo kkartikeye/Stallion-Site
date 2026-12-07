@@ -58,6 +58,10 @@ function getReferenceBadgesFromText(text: string): VisualBadge[] {
     addBadge("Auto", CarFront);
   }
 
+  if (normalizedText.includes("defence")) {
+    addBadge("Defence", Shield);
+  }
+
   if (normalizedText.includes("heavy-duty")) {
     addBadge("Heavy Duty", Shield);
   }
@@ -93,7 +97,7 @@ function getReferenceBadgesFromText(text: string): VisualBadge[] {
 function getApplicationBadges(specs: ProductSpec[]): VisualBadge[] {
   const applicationText = specs
     .filter((spec) =>
-      ["Application", "Vehicle type", "Usage", "System", "Production fit"].includes(spec.label),
+      ["Application", "Sector", "Vehicle type", "Usage", "System", "Production fit"].includes(spec.label),
     )
     .map((spec) => spec.value.toLowerCase())
     .join(" ");
@@ -234,6 +238,9 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
         imageSrc={family.heroImageSrc}
         imageAlt={family.heroLegend}
         imageLegend={family.heroLegend}
+        imageClassName={
+          family.heroImageFit === "contain" ? "bg-white object-contain p-8 pb-16" : undefined
+        }
       />
 
       <section className="section-space">
@@ -322,13 +329,19 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
                   className="group card-lift flex h-full flex-col overflow-hidden border border-hairline bg-white"
                 >
                   {item.imageSrc ? (
-                    <div className="relative aspect-[4/3] overflow-hidden bg-bone">
+                    <div
+                      className={`relative aspect-[4/3] overflow-hidden ${
+                        item.imageFit === "contain" ? "bg-white" : "bg-bone"
+                      }`}
+                    >
                       <Image
                         src={item.imageSrc}
                         alt={item.imageAlt ?? item.name}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        className="card-zoom-image object-cover"
+                        className={`card-zoom-image ${
+                          item.imageFit === "contain" ? "object-contain p-6" : "object-cover"
+                        }`}
                       />
                     </div>
                   ) : null}

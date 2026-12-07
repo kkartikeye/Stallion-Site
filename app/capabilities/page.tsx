@@ -37,7 +37,7 @@ const applicationCards: Array<{
   {
     title: "Railway coaches",
     description:
-      "Fabricated frames and sheet-metal parts for coach factories, cut, formed and welded in Plant 2.",
+      "Coach interior frames and the PAPIS box for coach factories, made to their drawings.",
     parts: ["Partition and ceiling frames", "Luggage rack frames", "Grille and mesh guard frames", "PAPIS boxes"],
     icon: TrainFront,
   },

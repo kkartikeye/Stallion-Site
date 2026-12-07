@@ -9,6 +9,8 @@ export type ProductDetail = {
   specs: ProductSpec[];
   imageSrc?: string;
   imageAlt?: string;
+  /** "contain" shows the whole part, for cut-out photos on a white background. */
+  imageFit?: "contain" | "cover";
 };
 
 export type ProductFamily = {
@@ -21,6 +23,8 @@ export type ProductFamily = {
   body: string[];
   heroImageSrc: string;
   heroLegend: string;
+  /** "contain" shows the whole part, for cut-out photos on a white background. */
+  heroImageFit?: "contain" | "cover";
   gallery: Array<{
     src: string;
     alt: string;
@@ -703,105 +707,154 @@ export const productFamilies: ProductFamily[] = [
   {
     slug: "defence-components",
     eyebrow: "Defence Components",
-    title: "Machined components for Indian Ordnance Factories and defence production units",
-    overviewTitle: "Defence components made to ordnance factory drawings.",
+    title: "Components for Indian Ordnance Factories and defence production units",
+    overviewTitle: "Defence components made to customer drawings.",
     heroDescription:
-      "Machined parts for small arms, ammunition and their assemblies, supplied to Ordnance Factory Kanpur, Small Arms Factory Kanpur and Gun Carriage Factory Jabalpur.",
+      "Components for small arms, ammunition and their assemblies, supplied to Ordnance Factory Kanpur, Small Arms Factory Kanpur and Gun Carriage Factory Jabalpur.",
     overviewDescription:
-      "Turned and machined parts made in Plant 1 to the drawings and inspection requirements of defence production units.",
+      "Parts made to the drawings and inspection requirements of defence production units.",
     body: [
-      "We machine components for Indian Ordnance Factories and Hindustan Aeronautics Ltd. in Plant 1, on the same CNC lathes, VTLs and machining centres that serve our vehicle customers.",
+      "We supply components to Indian Ordnance Factories and Hindustan Aeronautics Ltd.",
       "Every part is made to the customer's drawing and inspected against it, with critical dimensions measured on our CNC CMM.",
     ],
-    heroImageSrc: "/images/machine-shop.png",
-    heroLegend: "Plant 1 Machine Shop",
+    heroImageSrc: "/images/defence/51-mm-mortar-bomb-body.jpg",
+    heroLegend: "51 mm Mortar Bomb Body",
+    heroImageFit: "contain",
     gallery: [],
     highlights: [
       { label: "Customers", value: "Indian Ordnance Factories, Hindustan Aeronautics Ltd." },
-      { label: "Plant", value: "Plant 1, machining" },
-      { label: "Inspection", value: "Gauges at each operation; CNC CMM" },
       { label: "Made to", value: "Customer drawing" },
     ],
     representativeParts: [
-      "Link Arm and Pivot Pin",
       "51 mm Mortar Bomb Body",
-      "Shell Body Carrying Handle",
+      "Shell Body",
+      "Link Arm and Pivot Pin",
+      "Carrying Handle",
       "Flash Hider",
-      "Support Barrel Housings",
+      "Support Barrel",
+      "Housings",
       "Piston, Stud and Collar",
-      "Piston Rod Knob",
-      "Regulator and Pistol Lever",
+      "Piston Rod",
+      "Knob Regulator and Pistol Lever",
     ],
     details: [
       {
-        name: "Link Arm and Pivot Pin",
-        description:
-          "Link arm and matching pivot pin, made to the customer's drawing.",
-        specs: [
-          { label: "Plant", value: "Plant 1" },
-          { label: "Made to", value: "Customer drawing" },
-        ],
-      },
-      {
         name: "51 mm Mortar Bomb Body",
         description:
-          "Machined body for 51 mm mortar bombs, made to the customer's drawing.",
+          "Body for 51 mm mortar bombs, made to the customer's drawing.",
+        imageSrc: "/images/defence/51-mm-mortar-bomb-body.jpg",
+        imageAlt: "51 mm Mortar Bomb Body",
+        imageFit: "contain",
         specs: [
-          { label: "Plant", value: "Plant 1" },
+          { label: "Sector", value: "Defence" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
-        name: "Shell Body Carrying Handle",
+        name: "Shell Body",
         description:
-          "Carrying handle for shell bodies, made to the customer's drawing.",
+          "Shell body made to the customer's drawing.",
+        imageSrc: "/images/defence/shell-body.jpg",
+        imageAlt: "Shell Body",
+        imageFit: "contain",
         specs: [
-          { label: "Plant", value: "Plant 1" },
+          { label: "Sector", value: "Defence" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Link Arm and Pivot Pin",
+        description:
+          "Link arm with its matching pivot pin, made to the customer's drawing.",
+        imageSrc: "/images/defence/link-arm-and-pivot-pin.jpg",
+        imageAlt: "Link Arm and Pivot Pin",
+        imageFit: "contain",
+        specs: [
+          { label: "Sector", value: "Defence" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Carrying Handle",
+        description:
+          "Carrying handle made to the customer's drawing.",
+        imageSrc: "/images/defence/carrying-handle.jpg",
+        imageAlt: "Carrying Handle",
+        imageFit: "contain",
+        specs: [
+          { label: "Sector", value: "Defence" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "Flash Hider",
         description:
-          "Flash hider for small arms, made to the customer's drawing.",
+          "Flash hider made to the customer's drawing.",
+        imageSrc: "/images/defence/flash-hider.jpg",
+        imageAlt: "Flash Hider",
+        imageFit: "contain",
         specs: [
-          { label: "Plant", value: "Plant 1" },
+          { label: "Sector", value: "Defence" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
-        name: "Support Barrel Housings",
+        name: "Support Barrel",
         description:
-          "Support and barrel housings, made to the customer's drawing.",
+          "Support barrel made to the customer's drawing.",
+        imageSrc: "/images/defence/support-barrel.jpg",
+        imageAlt: "Support Barrel",
+        imageFit: "contain",
         specs: [
-          { label: "Plant", value: "Plant 1" },
+          { label: "Sector", value: "Defence" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Housings",
+        description:
+          "Housings made to the customer's drawing.",
+        imageSrc: "/images/defence/housings.jpg",
+        imageAlt: "Housings",
+        imageFit: "contain",
+        specs: [
+          { label: "Sector", value: "Defence" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "Piston, Stud and Collar",
         description:
-          "Piston, stud and collar parts for the customer's assembly.",
+          "Piston, stud and collar parts made to the customer's drawing.",
+        imageSrc: "/images/defence/piston-stud-and-collar.jpg",
+        imageAlt: "Piston, Stud and Collar",
+        imageFit: "contain",
         specs: [
-          { label: "Plant", value: "Plant 1" },
+          { label: "Sector", value: "Defence" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
-        name: "Piston Rod Knob",
+        name: "Piston Rod",
         description:
-          "Knob for a piston rod assembly.",
+          "Piston rod made to the customer's drawing.",
+        imageSrc: "/images/defence/piston-rod.jpg",
+        imageAlt: "Piston Rod",
+        imageFit: "contain",
         specs: [
-          { label: "Plant", value: "Plant 1" },
+          { label: "Sector", value: "Defence" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
-        name: "Regulator and Pistol Lever",
+        name: "Knob Regulator and Pistol Lever",
         description:
-          "Regulator and pistol lever parts, made to the customer's drawing.",
+          "Knob regulator and pistol lever made to the customer's drawing.",
+        imageSrc: "/images/defence/knob-regulator-and-pistol-lever.jpg",
+        imageAlt: "Knob Regulator and Pistol Lever",
+        imageFit: "contain",
         specs: [
-          { label: "Plant", value: "Plant 1" },
+          { label: "Sector", value: "Defence" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
@@ -810,22 +863,22 @@ export const productFamilies: ProductFamily[] = [
   {
     slug: "railway-coach-components",
     eyebrow: "Railway Coach Components",
-    title: "Fabricated frames and sheet-metal parts for railway coach factories",
-    overviewTitle: "Railway coach components cut, formed and welded in Plant 2.",
+    title: "Frames and enclosures for railway coach factories",
+    overviewTitle: "Railway coach components made to customer drawings.",
     heroDescription:
-      "Partition, ceiling, grille, luggage-rack and mesh-guard frames and sheet-metal enclosures for Modern Coach Factory Raebareli and Rail Coach Factory Kapurthala.",
+      "Partition, ceiling, grille, luggage-rack and mesh-guard frames and the PAPIS box, supplied to Modern Coach Factory Raebareli and Rail Coach Factory Kapurthala.",
     overviewDescription:
-      "Sheet-metal and welded parts for coach interiors, made in Plant 2 from sheet and tube to the coach factory's drawing.",
+      "Frames and enclosures for coach interiors, made to the coach factory's drawing.",
     body: [
-      "Plant 2 cuts sheet on a 6 kW fibre laser and plasma, bends on a 160 t, 3 m press brake and a 5-axis CNC tube bender, and welds on ESAB MIG and TIG sets.",
-      "Welded frames are built on fixtures made in our tool room, so repeat batches match the first-off part.",
+      "We supply coach interior frames and enclosures to Modern Coach Factory Raebareli and Rail Coach Factory Kapurthala.",
+      "Every part is made to the coach factory's drawing and checked against it before dispatch.",
     ],
-    heroImageSrc: "/images/stallion-entrance.png",
-    heroLegend: "Stallion Auto Parts, Lucknow",
+    heroImageSrc: "/images/railway/papis-box.jpg",
+    heroLegend: "PAPIS Box",
+    heroImageFit: "contain",
     gallery: [],
     highlights: [
       { label: "Customers", value: "Modern Coach Factory Raebareli, Rail Coach Factory Kapurthala" },
-      { label: "Process", value: "Laser and plasma cutting, bending, MIG welding, Plant 2" },
       { label: "Made to", value: "Customer drawing" },
     ],
     representativeParts: [
@@ -842,80 +895,96 @@ export const productFamilies: ProductFamily[] = [
       {
         name: "Top Partition Frame",
         description:
-          "Welded partition frame for railway coach interiors.",
+          "Top partition frame for railway coach interiors.",
+        imageSrc: "/images/railway/top-partition-frame.jpg",
+        imageAlt: "Top Partition Frame",
+        imageFit: "contain",
         specs: [
-          { label: "Process", value: "Cutting, bending and MIG welding" },
-          { label: "Plant", value: "Plant 2" },
+          { label: "Sector", value: "Railways" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "PAPIS Box",
         description:
-          "Sheet-metal enclosure for the coach's Public Address and Passenger Information System (PAPIS).",
+          "Enclosure for the coach's Public Address and Passenger Information System (PAPIS).",
+        imageSrc: "/images/railway/papis-box.jpg",
+        imageAlt: "PAPIS Box",
+        imageFit: "contain",
         specs: [
-          { label: "Process", value: "Laser cutting, bending and welding" },
-          { label: "Plant", value: "Plant 2" },
+          { label: "Sector", value: "Railways" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "Ceiling Frame",
         description:
-          "Welded ceiling frame for railway coaches.",
+          "Ceiling frame for railway coaches.",
+        imageSrc: "/images/railway/ceiling-frame.jpg",
+        imageAlt: "Ceiling Frame",
+        imageFit: "contain",
         specs: [
-          { label: "Process", value: "Cutting, bending and MIG welding" },
-          { label: "Plant", value: "Plant 2" },
+          { label: "Sector", value: "Railways" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "Ceiling Support",
         description:
-          "Sheet-metal ceiling support for railway coaches.",
+          "Ceiling support for railway coaches.",
+        imageSrc: "/images/railway/ceiling-support.jpg",
+        imageAlt: "Ceiling Support",
+        imageFit: "contain",
         specs: [
-          { label: "Process", value: "Cutting, bending and welding" },
-          { label: "Plant", value: "Plant 2" },
+          { label: "Sector", value: "Railways" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "Grille Frame",
         description:
-          "Welded grille frame for railway coaches.",
+          "Grille frame for railway coaches.",
+        imageSrc: "/images/railway/grille-frame.jpg",
+        imageAlt: "Grille Frame",
+        imageFit: "contain",
         specs: [
-          { label: "Process", value: "Cutting, bending and MIG welding" },
-          { label: "Plant", value: "Plant 2" },
+          { label: "Sector", value: "Railways" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "Luggage Rack Frame",
         description:
-          "Welded frame for coach luggage racks.",
+          "Frame for coach luggage racks.",
+        imageSrc: "/images/railway/luggage-rack-frame.jpg",
+        imageAlt: "Luggage Rack Frame",
+        imageFit: "contain",
         specs: [
-          { label: "Process", value: "Cutting, bending and MIG welding" },
-          { label: "Plant", value: "Plant 2" },
+          { label: "Sector", value: "Railways" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "Door Cut Out",
         description:
-          "Sheet-metal door cut-out part for railway coaches.",
+          "Door cut-out frame for railway coaches.",
+        imageSrc: "/images/railway/door-cut-out.jpg",
+        imageAlt: "Door Cut Out",
+        imageFit: "contain",
         specs: [
-          { label: "Process", value: "Laser cutting and bending" },
-          { label: "Plant", value: "Plant 2" },
+          { label: "Sector", value: "Railways" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },
       {
         name: "Mesh Guard Frame",
         description:
-          "Welded frame that holds a protective mesh guard.",
+          "Frame that holds a protective mesh guard.",
+        imageSrc: "/images/railway/mesh-guard-frame.jpg",
+        imageAlt: "Mesh Guard Frame",
+        imageFit: "contain",
         specs: [
-          { label: "Process", value: "Cutting, bending and MIG welding" },
-          { label: "Plant", value: "Plant 2" },
+          { label: "Sector", value: "Railways" },
           { label: "Made to", value: "Customer drawing" },
         ],
       },

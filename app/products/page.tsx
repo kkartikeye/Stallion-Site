@@ -25,13 +25,13 @@ const applicationAreas = [
   {
     title: "Railways",
     description:
-      "Fabricated frames and sheet-metal enclosures for coach factories, cut, formed and welded in Plant 2.",
+      "Coach interior frames and the PAPIS box for Modern Coach Factory Raebareli and Rail Coach Factory Kapurthala.",
     icon: TrainFront,
   },
   {
     title: "Defence",
     description:
-      "Machined components for Indian Ordnance Factories and Hindustan Aeronautics Ltd., made in Plant 1.",
+      "Components for Indian Ordnance Factories and Hindustan Aeronautics Ltd.",
     icon: Shield,
   },
   {
@@ -64,6 +64,7 @@ const finderProducts: FinderProduct[] = productFamilies.flatMap((family) =>
     familySlug: family.slug,
     productSlug: getProductSlug(product.name),
     imageSrc: product.imageSrc,
+    imageFit: product.imageFit,
   })),
 );
 
@@ -164,13 +165,19 @@ export default function ProductsPage() {
                 key={family.slug}
                 className="group card-lift overflow-hidden border border-hairline bg-white"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-bone">
+                <div
+                  className={`relative aspect-[16/10] overflow-hidden ${
+                    family.heroImageFit === "contain" ? "bg-white" : "bg-bone"
+                  }`}
+                >
                   <Image
                     src={family.heroImageSrc}
                     alt={family.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                    className="card-zoom-image object-cover"
+                    className={`card-zoom-image ${
+                      family.heroImageFit === "contain" ? "object-contain p-6 pb-16" : "object-cover"
+                    }`}
                   />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <div className="inline-flex items-center border border-white/15 bg-steel px-4 py-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-bone backdrop-blur-sm">
