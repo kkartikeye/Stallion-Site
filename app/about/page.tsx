@@ -14,10 +14,10 @@ import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { KeyedImage } from "@/components/keyed-image";
 import { createPageMetadata } from "@/lib/metadata";
-import { siteConfig } from "@/lib/site";
+import { siteConfig, yearsInBusiness } from "@/lib/site";
 
 export const metadata = createPageMetadata({
-  title: "About Stallion Auto Parts",
+  title: "About Us",
   description:
     "Learn about Stallion Auto Parts, its manufacturing base in Lucknow, quality-led operating approach, and long-term OEM supply focus.",
   path: "/about",
@@ -26,7 +26,7 @@ export const metadata = createPageMetadata({
 
 const companyHighlights = [
   {
-    value: "30 Years",
+    value: `${yearsInBusiness()} Years`,
     label: "In Manufacturing",
     icon: Building2,
   },
@@ -92,7 +92,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="About Us"
-        description="Thirty years of precision manufacturing from Lucknow, India for OEM, industrial, and export customers."
+        description={`${yearsInBusiness()} years of precision manufacturing from Lucknow, India for OEM, industrial, and export customers.`}
         imageSrc="/images/workforce-thumbsup.png"
         imageAlt="Stallion Auto Parts team members standing together at the facility"
         tertiaryAction={{
@@ -288,6 +288,7 @@ export default function AboutPage() {
                     src="/images/bharat-khanna.jpeg"
                     alt="Bharat Khanna"
                     fill
+                    sizes="(max-width: 640px) 100vw, 108px"
                     className="object-cover"
                   />
                 </div>

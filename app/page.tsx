@@ -12,18 +12,18 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { capabilities, products, trustedPartners } from "@/lib/site";
+import { capabilities, products, trustedPartners, yearsInBusiness } from "@/lib/site";
 import { createPageMetadata } from "@/lib/metadata";
 import { SectionHeading } from "@/components/section-heading";
 import { ContactCTA } from "@/components/contact-cta";
 import { TrustedPartnersRibbon } from "@/components/trusted-partners-ribbon";
 
 export const metadata = createPageMetadata({
-  title: "Precision Automotive Components for OEM and Export Supply",
+  title: "Stallion Auto Parts | Precision Automotive Components for OEM and Export Supply",
+  absoluteTitle: true,
   description:
     "Stallion Auto Parts manufactures precision-machined and fabricated automotive components for OEM, industrial, and export customers from Lucknow, India.",
   path: "/",
-  image: "/images/stallion-mainImage.png",
 });
 
 const capabilityIcons = {
@@ -68,7 +68,7 @@ const qualityHighlights = [
 
 const aboutHighlights = [
   {
-    value: "30 Years",
+    value: `${yearsInBusiness()} Years`,
     label: "In Manufacturing",
     icon: Building2,
   },
@@ -93,9 +93,8 @@ export default function HomePage() {
           <div className="absolute inset-y-0 right-0 hidden w-[46%] lg:block">
             <Image
               src="/images/stallion-mainImage.png"
-              alt="Stallion Auto Parts manufacturing facility"
+              alt=""
               fill
-              priority
               sizes="46vw"
               className="object-cover opacity-[0.14] grayscale"
             />
@@ -198,7 +197,7 @@ export default function HomePage() {
           </div>
           <p className="mt-2 max-w-2xl text-base leading-7 text-slate-600">
             Supplying machined components and assemblies to India&apos;s largest vehicle manufacturers,
-            defence customers, and global industrial buyers for over two decades.
+            defence customers, and global industrial buyers for over {yearsInBusiness()} years.
           </p>
 
           <TrustedPartnersRibbon partners={trustedPartners} />
@@ -329,9 +328,10 @@ export default function HomePage() {
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {products.map((product) => (
-              <div
+              <Link
                 key={product.title}
-                className="group card-lift overflow-hidden rounded-3xl border border-slate-200 bg-white"
+                href={product.href}
+                className="group card-lift block overflow-hidden rounded-3xl border border-slate-200 bg-white"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                   <Image
@@ -350,7 +350,7 @@ export default function HomePage() {
                     {product.description}
                   </p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
@@ -369,6 +369,7 @@ export default function HomePage() {
         <div className="container-site grid gap-10 lg:grid-cols-2">
           <div className="space-y-6">
             <SectionHeading
+              tone="dark"
               eyebrow="Quality"
               title="Quality systems built to support repeatability, consistency, and buyer confidence"
               description="Stallion’s quality approach is shaped around process discipline, measurable manufacturing control, and steady support for OEM and export expectations."

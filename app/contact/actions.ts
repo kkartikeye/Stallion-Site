@@ -167,15 +167,6 @@ export async function submitContactForm(
     return initialState;
   }
 
-  const rate = checkRateLimit(await getClientKey());
-  if (!rate.allowed) {
-    return {
-      status: "error",
-      message:
-        "You've sent several inquiries in a short time. Please wait a moment and try again.",
-    };
-  }
-
   const validated = validateContactSubmission({
     company,
     email,
@@ -192,6 +183,17 @@ export async function submitContactForm(
       status: "error",
       message: "Please review the highlighted fields and try again.",
       fieldErrors: validated.error,
+    };
+  }
+
+  // Rate-limit only valid submissions, so correcting form mistakes doesn't
+  // use up the quota (it is per IP, and offices often share one).
+  const rate = checkRateLimit(await getClientKey());
+  if (!rate.allowed) {
+    return {
+      status: "error",
+      message:
+        "You've sent several inquiries in a short time. Please wait a moment and try again.",
     };
   }
 

@@ -7,10 +7,6 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   font-family: var(--font-sans);
   background: #ffffff;
@@ -234,10 +230,6 @@ button:hover > .arrow-nudge {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .hero-fade-up,
   .hero-fade-up-delay-1,
   .hero-fade-up-delay-2,

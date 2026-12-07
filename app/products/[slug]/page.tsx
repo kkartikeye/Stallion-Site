@@ -252,9 +252,9 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 sm:text-sm sm:tracking-[0.2em]">
               {family.eyebrow}
             </p>
-            <h1 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
+            <h2 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
               {family.overviewTitle}
-            </h1>
+            </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
               {primarySummary}
             </p>

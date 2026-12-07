@@ -20,9 +20,8 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  // No site-wide canonical: each page sets its own via createPageMetadata, and
+  // a default here would point every other route (including 404s) at "/".
   keywords: [
     "Stallion Auto Parts",
     "automotive components manufacturer India",

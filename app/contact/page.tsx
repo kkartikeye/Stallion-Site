@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Contact Stallion Auto Parts",
+  title: "Contact Us",
   description:
     "Request a quote, discuss OEM manufacturing requirements, or contact Stallion Auto Parts directly by phone or email.",
   path: "/contact",

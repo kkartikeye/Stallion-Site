@@ -6,6 +6,12 @@ type PageMetadataOptions = {
   description: string;
   path: string;
   image?: string;
+  /**
+   * Use the title as-is instead of appending " | Stallion Auto Parts".
+   * Needed on the home page, where the root layout's title template
+   * does not apply.
+   */
+  absoluteTitle?: boolean;
 };
 
 function toAbsoluteUrl(path: string) {
@@ -17,18 +23,20 @@ export function createPageMetadata({
   description,
   path,
   image = siteConfig.defaultOgImage,
+  absoluteTitle = false,
 }: PageMetadataOptions): Metadata {
   const canonicalUrl = toAbsoluteUrl(path);
   const imageUrl = toAbsoluteUrl(image);
+  const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: siteConfig.name,
@@ -43,7 +51,7 @@ export function createPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       images: [imageUrl],
     },

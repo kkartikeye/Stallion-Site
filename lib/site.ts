@@ -1,3 +1,10 @@
+export const FOUNDED_YEAR = 1995;
+
+/** Whole years since founding; computed at build time so it never goes stale. */
+export function yearsInBusiness(now = new Date()) {
+  return now.getFullYear() - FOUNDED_YEAR;
+}
+
 export const siteConfig = {
   name: "Stallion Auto Parts",
   legalName: "Stallion Auto Parts Pvt. Ltd.",
@@ -11,7 +18,8 @@ export const siteConfig = {
   address:
     "D-3, UPSIDC Industrial Area, Chinhut Dewa Road, Lucknow - 226019, Uttar Pradesh, India",
   contactPerson: "Mr. Bharat Khanna, Managing Director",
-  defaultOgImage: "/images/stallion-mainImage.png",
+  // 1200x630 share card generated from the facility entrance photo.
+  defaultOgImage: "/images/og-default.jpg",
   logoPath: "/images/logo.png",
 };
 
@@ -89,48 +97,56 @@ export const capabilities = [
 export const products = [
   {
     title: "Gear Blanks",
+    href: "/products/crown-wheels-and-gears",
     description:
       "Turned and machined blanks prepared for downstream gear cutting and repeatable production quality.",
     imageSrc: "/images/gear-blanks.png",
   },
   {
     title: "Steering Column Assemblies",
+    href: "/products/steering-systems",
     description:
       "Machined and assembled steering column components built for fit, function, and production consistency.",
     imageSrc: "/images/Steering-Column-Assemblies..jpg",
   },
   {
     title: "Shift Lever Assemblies",
+    href: "/products/lever-and-pedal-systems",
     description:
       "Lever and linkage assemblies manufactured for dependable performance in automotive applications.",
     imageSrc: "/images/Black-Gear-Shift-Lever..jpg",
   },
   {
     title: "Clutch and Pedal Assemblies",
+    href: "/products/lever-and-pedal-systems",
     description:
       "Fabricated and machined pedal-side components produced for durability and reliable dimensional control.",
     imageSrc: "/images/clutch-brake-pedal.png",
   },
   {
     title: "Steering Arms",
+    href: "/products/steering-systems",
     description:
       "Automotive steering arm components manufactured to support robust mechanical performance.",
     imageSrc: "/images/Automotive-Steering-Arms..jpg",
   },
   {
     title: "Door Hinges",
+    href: "/products/hubs-pulleys-and-support-parts",
     description:
       "Automotive hinge components produced with attention to strength, alignment, and repeatability.",
     imageSrc: "/images/Automobile-Door-Hinge..jpg",
   },
   {
     title: "Clutch Release Yokes",
+    href: "/products/clutch-housings-and-actuation",
     description:
       "Machined yoke components built for consistent operation in clutch actuation systems.",
     imageSrc: "/images/Clutch-Release-Yoke..jpg",
   },
   {
     title: "Engine Pulleys",
+    href: "/products/hubs-pulleys-and-support-parts",
     description:
       "Cast and machined pulley components suited to demanding automotive and industrial use cases.",
     imageSrc: "/images/Cast-Iron-Diesel-Engine-Pulley..jpg",

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { productFamilies } from "@/lib/product-families";
 import { navLinks, siteConfig } from "@/lib/site";
 
@@ -12,6 +12,30 @@ export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const productsButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Close both menus whenever the route changes (link click, back/forward).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setIsOpen(false);
+    setIsProductsOpen(false);
+  }
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
   const desktopNavItemClass =
     "relative inline-flex items-center rounded-full px-4 py-3 text-[1rem] font-medium leading-none tracking-normal transition";
 
@@ -56,15 +80,29 @@ export function Navbar() {
                     className="group relative"
                     onMouseEnter={() => setIsProductsOpen(true)}
                     onMouseLeave={() => setIsProductsOpen(false)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                        setIsProductsOpen(false);
+                      }
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape" && isProductsOpen) {
+                        setIsProductsOpen(false);
+                        productsButtonRef.current?.focus();
+                      }
+                    }}
                   >
                     <button
+                      ref={productsButtonRef}
                       type="button"
+                      onClick={() => setIsProductsOpen((open) => !open)}
                       className={`${desktopNavItemClass} gap-2 ${
                         isProductsActive
                           ? "border border-slate-200 bg-white text-slate-950 shadow-sm"
                           : "text-slate-700 hover:bg-white hover:text-slate-950"
                       }`}
                       aria-expanded={isProductsOpen}
+                      aria-controls="products-menu"
                     >
                       {item.label}
                       <ChevronDown
@@ -73,6 +111,7 @@ export function Navbar() {
                     </button>
 
                     <div
+                      id="products-menu"
                       className={`absolute left-1/2 top-full z-50 mt-3 w-[320px] -translate-x-1/2 rounded-[1.5rem] border border-slate-200/90 bg-white/96 p-3 shadow-[0_22px_48px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-all duration-200 ${
                         isProductsOpen
                           ? "visible translate-y-0 opacity-100"
@@ -135,6 +174,7 @@ export function Navbar() {
             <button
               type="button"
               aria-expanded={isOpen}
+              aria-controls="mobile-menu"
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setIsOpen((open) => !open)}
               className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border text-slate-900 transition duration-300 hover:bg-slate-50 lg:hidden ${
@@ -159,7 +199,7 @@ export function Navbar() {
               isOpen ? "mt-4 grid-rows-[1fr] opacity-100" : "mt-0 grid-rows-[0fr] opacity-0"
             }`}
           >
-            <div className="overflow-hidden">
+            <div className="overflow-hidden" inert={!isOpen} id="mobile-menu">
               <div
                 className={`rounded-[1.75rem] border border-slate-200/80 bg-white/96 p-4 shadow-[0_20px_44px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-all duration-300 ease-out ${
                   isOpen

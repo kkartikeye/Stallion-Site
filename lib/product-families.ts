@@ -396,7 +396,7 @@ export const productFamilies: ProductFamily[] = [
       "Engine Clutch Housing",
       "Cross Shaft Clutch Housing",
       "Clutch Release Yoke",
-      "Clutch Break Pedal Assembly",
+      "Clutch Brake Pedal Assembly",
     ],
     details: [
       {
@@ -635,7 +635,7 @@ export const productFamilies: ProductFamily[] = [
         specs: [
           { label: "Material", value: "Stainless steel" },
           { label: "Shape", value: "Round" },
-          { label: "Surface", value: "Polishing" },
+          { label: "Surface", value: "Polished" },
           { label: "Usage", value: "Gear blanks" },
         ],
       },
@@ -647,7 +647,7 @@ export const productFamilies: ProductFamily[] = [
         imageAlt: "CNC machine parts",
         specs: [
           { label: "Material", value: "Stainless steel" },
-          { label: "Surface", value: "Polishing" },
+          { label: "Surface", value: "Polished" },
           { label: "Size range", value: "100-500 mm" },
           { label: "Application", value: "Auto parts" },
         ],
