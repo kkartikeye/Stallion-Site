@@ -169,7 +169,7 @@ export function CapabilityServices() {
             Manufacturing Services
           </p>
           <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
-            How Stallion supports the parts buyers actually source.
+            Which Process Route Fits Your Part
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
             Select a core manufacturing route to see where it fits, which parts it supports, and

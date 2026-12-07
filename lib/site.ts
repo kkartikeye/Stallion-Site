@@ -10,13 +10,26 @@ export const siteConfig = {
   legalName: "Stallion Auto Parts Pvt. Ltd.",
   gstNumber: "09AACCS0085J1Z8",
   description:
-    "OEM-grade machined components and sub-assemblies for global automotive supply chains.",
+    "Machined components, sheet-metal parts and assemblies for commercial-vehicle, railway and defence customers, made in two plants in Lucknow since 1995.",
   url: "https://www.stallionautoparts.com",
   phone: "+91 9415086430",
   phoneHref: "+919415086430",
   email: "bharat@stallionautoparts.com",
-  address:
-    "D-3, UPSIDC Industrial Area, Chinhut Dewa Road, Lucknow - 226019, Uttar Pradesh, India",
+  plants: [
+    {
+      name: "Head Office and Plant 1",
+      role: "Machining, grinding and heat treatment",
+      streetAddress: "D-3, UPSIDC Industrial Area, Chinhat–Dewa Road",
+    },
+    {
+      name: "Plant 2",
+      role: "Sheet-metal fabrication, welding and assembly",
+      streetAddress: "1262S, Goila Industrial Area, Chinhat–Dewa Road",
+    },
+  ],
+  city: "Lucknow",
+  postalCode: "226019",
+  region: "Uttar Pradesh",
   contactPerson: "Mr. Bharat Khanna, Managing Director",
   // 1200x630 share card generated from the facility entrance photo.
   defaultOgImage: "/images/og-default.jpg",
@@ -25,23 +38,23 @@ export const siteConfig = {
 
 export const brandSignals = [
   "Established 1995",
-  "5,200 m² facility",
-  "200+ employees",
-  "OEM and export support",
+  "Two plants in Lucknow",
+  "24 CNC machines",
+  "ISO 9001 and IATF 16949 certified",
 ];
 
 export const credibilityHighlights = [
   {
-    label: "Quality mindset",
-    value: "ISO 9001:2015 and IATF 16949-aligned operating discipline",
+    label: "Quality system",
+    value: "ISO 9001 Certified and IATF 16949 Certified",
   },
   {
-    label: "Manufacturing base",
-    value: "Precision machining, fabrication, and sub-assemblies",
+    label: "In-house processes",
+    value: "Machining, grinding, induction hardening, sheet metal, welding and assembly",
   },
   {
-    label: "Program fit",
-    value: "Truck, bus, railway, and industrial supply",
+    label: "Sectors",
+    value: "Commercial vehicles, railways, defence and industrial",
   },
 ];
 
@@ -63,34 +76,34 @@ export const stats = [
 
 export const capabilities = [
   {
-    title: "Precision CNC Machining",
+    title: "CNC Turning and Machining",
     description:
-      "Machining support for repeatable production across shafts, flanges, valve bodies, gear blanks, and other customer-specific components — delivering the batch consistency OEM production lines depend on.",
+      "24 CNC machines in Plant 1: 10 turning centres and lathes, 3 vertical turning lathes up to Ø700 mm and 800 mm height, 8 VMCs, 1 twin-pallet HMC and 2 drill-tap centres.",
   },
   {
-    title: "Fabricated Components",
+    title: "Casting and Forging Machining",
     description:
-      "Fabrication capability for brackets, hinge hardware, pedal-side parts, and engineered assemblies that require dependable process control, built for programs where late delivery isn't an option.",
+      "Hubs, hanger brackets, valve bodies and flanges in SG iron and cast steel. Bores held to IT7 and Ra 1.6 µm, face runout to bore 0.03 mm, hole position Ø0.10 mm.",
   },
   {
-    title: "Sub-Assembly Manufacturing",
+    title: "Grinding, Spline Rolling and Hardening",
     description:
-      "Structured assembly support for programs that need coordinated manufacturing across machined parts, fabricated items, and linked bought-out inputs — reducing supplier coordination burden for the customer.",
+      "Cylindrical grinding to Ø270 mm with in-process gauging, centreless grinding, splines rolled to Ø63 mm on a 180 t roller, and CNC induction hardening from Ø10 to 250 mm.",
   },
   {
-    title: "OEM Supply Support",
+    title: "Sheet-Metal Fabrication",
     description:
-      "Production planning and execution aligned with OEM expectations around reliability, responsiveness, continuity of supply, and batch discipline — so sourcing teams have one less risk to manage.",
+      "Plant 2 cuts on a 6 kW fibre laser and plasma to 40 mm plate, presses from 20 t to 400 t, bends on a 160 t, 3 m press brake and bends tube to Ø70 mm.",
   },
   {
-    title: "Export-Oriented Manufacturing",
+    title: "Welding and Sub-Assembly",
     description:
-      "A manufacturing approach designed to support international customers with consistent output, drawing-led execution, and commercial readiness — giving overseas buyers a reliable, direct-source manufacturing partner.",
+      "30 MIG and 2 TIG sets and a 250 kVA spot welder. Steering columns, pedal assemblies, hinges and welded structures are assembled on fixtures built in our tool room.",
   },
   {
-    title: "Quality System Discipline",
+    title: "Inspection and Gauging",
     description:
-      "Operating practices built around ISO 9001:2015 and IATF 16949-aligned quality expectations — ensuring the discipline required for long-term OEM programs is part of everyday operations, not a separate audit exercise.",
+      "Six inspection stages from drawing review to dispatch. Critical dimensions are measured on an Electronica CNC CMM with an 800 × 1,000 × 600 mm measuring volume.",
   },
 ];
 
@@ -120,14 +133,14 @@ export const products = [
     title: "Clutch and Pedal Assemblies",
     href: "/products/lever-and-pedal-systems",
     description:
-      "Fabricated and machined pedal-side components produced for durability and reliable dimensional control.",
+      "Clutch, brake and accelerator pedal assemblies, pressed, welded and assembled in Plant 2.",
     imageSrc: "/images/clutch-brake-pedal.png",
   },
   {
     title: "Steering Arms",
     href: "/products/steering-systems",
     description:
-      "Automotive steering arm components manufactured to support robust mechanical performance.",
+      "Steering arms machined from castings and forgings on our VMCs.",
     imageSrc: "/images/Automotive-Steering-Arms..jpg",
   },
   {
@@ -153,24 +166,21 @@ export const products = [
   },
 ];
 
-export const trustedPartners = [
+export type Customer = {
+  name: string;
+  /** Omit when no clean logo file is held: the tile then shows the name. */
+  logoSrc?: string;
+  logoClassName?: string;
+  logoContainerClassName?: string;
+};
+
+// Names and order follow the approved customer list in the brand kit (27 Nov 2026).
+export const trustedPartners: Customer[] = [
   {
     name: "Tata Motors",
     logoSrc: "/partners/tata-motors.png",
     logoClassName: "scale-[1.42]",
     logoContainerClassName: "h-[4.1rem] w-[7.5rem] sm:h-[4.75rem] sm:w-[8.75rem]",
-  },
-  {
-    name: "Lohia Corp",
-    logoSrc: "/partners/lohia-corp-new.jpg",
-    logoClassName: "scale-[1.08]",
-    logoContainerClassName: "w-[9.75rem] sm:w-[11.5rem]",
-  },
-  {
-    name: "Switch Mobility",
-    logoSrc: "/partners/switch-mobility.jpeg",
-    logoClassName: "scale-[1.1]",
-    logoContainerClassName: "w-[8.75rem] sm:w-[10.5rem]",
   },
   {
     name: "Ashok Leyland",
@@ -179,10 +189,10 @@ export const trustedPartners = [
     logoContainerClassName: "w-[9.5rem] sm:w-[11.25rem]",
   },
   {
-    name: "Ordnance Factory",
-    logoSrc: "/partners/ordnance-factory.webp",
-    logoClassName: "scale-[1.14]",
-    logoContainerClassName: "h-[4.6rem] w-[4.6rem] sm:h-[5.35rem] sm:w-[5.35rem]",
+    name: "Switch Mobility",
+    logoSrc: "/partners/switch-mobility.jpeg",
+    logoClassName: "scale-[1.1]",
+    logoContainerClassName: "w-[8.75rem] sm:w-[10.5rem]",
   },
   {
     name: "ZF",
@@ -191,15 +201,30 @@ export const trustedPartners = [
     logoContainerClassName: "h-[4.6rem] w-[4.6rem] sm:h-[5.35rem] sm:w-[5.35rem]",
   },
   {
-    name: "Modern Coach Factory",
-    logoSrc: "/partners/modern-coach-factory.jpg",
-    logoClassName: "scale-[1.12]",
-    logoContainerClassName: "h-[4.6rem] w-[4.6rem] sm:h-[5.35rem] sm:w-[5.35rem]",
-  },
-  {
-    name: "OMAX",
+    name: "Omax Autos",
     logoSrc: "/partners/omax.svg",
     logoClassName: "scale-[1.14]",
     logoContainerClassName: "w-[8.75rem] sm:w-[10.25rem]",
   },
+  {
+    name: "Indian Ordnance Factories",
+    logoSrc: "/partners/ordnance-factory.webp",
+    logoClassName: "scale-[1.14]",
+    logoContainerClassName: "h-[4.6rem] w-[4.6rem] sm:h-[5.35rem] sm:w-[5.35rem]",
+  },
+  { name: "Hindustan Aeronautics Ltd." },
+  {
+    name: "Modern Coach Factory Raebareli",
+    logoSrc: "/partners/modern-coach-factory.jpg",
+    logoClassName: "scale-[1.12]",
+    logoContainerClassName: "h-[4.6rem] w-[4.6rem] sm:h-[5.35rem] sm:w-[5.35rem]",
+  },
+  { name: "Rail Coach Factory Kapurthala" },
+  {
+    name: "Lohia Corp",
+    logoSrc: "/partners/lohia-corp-new.jpg",
+    logoClassName: "scale-[1.08]",
+    logoContainerClassName: "w-[9.75rem] sm:w-[11.5rem]",
+  },
+  { name: "PTC Industries" },
 ];

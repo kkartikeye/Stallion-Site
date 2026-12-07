@@ -1,4 +1,4 @@
-import { Building2, FileBadge2, Mail, MapPin, PhoneCall } from "lucide-react";
+import { Building2, Check, FileBadge2, Mail, MapPin, PhoneCall } from "lucide-react";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { siteConfig } from "@/lib/site";
@@ -7,10 +7,18 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Contact Us",
   description:
-    "Request a quote, discuss OEM manufacturing requirements, or contact Stallion Auto Parts directly by phone or email.",
+    "Send a drawing for a quote, or contact Stallion Auto Parts by phone or email. Head office and Plant 1, and Plant 2, are on Chinhat–Dewa Road, Lucknow.",
   path: "/contact",
   image: "/images/stallion-entrance.png",
 });
+
+const rfqChecklist = [
+  "Part drawing, with 3D model if available",
+  "Material, heat treatment and finish specification",
+  "Annual volume and batch size",
+  "Target dates for samples and series supply",
+  "For cast or forged parts: whether blanks are supplied or to be sourced by Stallion",
+];
 
 type ContactPageProps = {
   searchParams?: Promise<{
@@ -53,11 +61,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               Contact
             </p>
             <h1 className="hero-fade-up hero-fade-up-delay-1 mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
-              Start with an RFQ, sourcing requirement, or product inquiry.
+              Send a Drawing for a Quote
             </h1>
             <p className="hero-fade-up hero-fade-up-delay-2 mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-              Share your drawing or requirement and the team will review capability fit and
-              respond with a direct quote discussion. Typically within 1 business day.
+              Send your drawing and requirement. We review it against our machines and processes
+              and reply with a quote or questions, typically within 1 business day.
             </p>
 
             <div className="hero-fade-up hero-fade-up-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
@@ -118,8 +126,18 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     <MapPin className="h-4 w-4" strokeWidth={1.8} />
                   </div>
                   <div>
-                    <div className="text-sm text-slate-500">Address</div>
-                    <div>{siteConfig.address}</div>
+                    <div className="text-sm text-slate-500">Addresses</div>
+                    <div className="space-y-3">
+                      {siteConfig.plants.map((plant) => (
+                        <div key={plant.name}>
+                          <div className="font-medium text-slate-900">{plant.name}</div>
+                          <div>
+                            {plant.streetAddress}, {siteConfig.city} {siteConfig.postalCode},{" "}
+                            {siteConfig.region}, India
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -153,6 +171,18 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
+              <h2 className="text-xl font-semibold sm:text-2xl">What to Send With an RFQ</h2>
+              <ul className="mt-5 space-y-3 text-base leading-7 text-slate-700">
+                {rfqChecklist.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Check className="mt-1.5 h-4 w-4 shrink-0 text-slate-900" strokeWidth={2.2} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 

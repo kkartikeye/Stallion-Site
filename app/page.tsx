@@ -3,13 +3,14 @@ import Link from "next/link";
 import {
   BadgeCheck,
   Building2,
-  Boxes,
+  ClipboardCheck,
   Factory,
-  Globe2,
+  Flame,
+  Gauge,
+  Layers3,
   RefreshCw,
   Ruler,
   Settings,
-  Users,
   Wrench,
 } from "lucide-react";
 import { capabilities, products, trustedPartners, yearsInBusiness } from "@/lib/site";
@@ -19,20 +20,20 @@ import { ContactCTA } from "@/components/contact-cta";
 import { TrustedPartnersRibbon } from "@/components/trusted-partners-ribbon";
 
 export const metadata = createPageMetadata({
-  title: "Stallion Auto Parts | Precision Automotive Components for OEM and Export Supply",
+  title: "Stallion Auto Parts | Machined Components, Sheet-Metal Parts and Assemblies, Lucknow",
   absoluteTitle: true,
   description:
-    "Stallion Auto Parts manufactures precision-machined and fabricated automotive components for OEM, industrial, and export customers from Lucknow, India.",
+    "Stallion Auto Parts machines, fabricates and assembles components for commercial-vehicle, railway and defence customers in two plants in Lucknow, India. ISO 9001 and IATF 16949 certified.",
   path: "/",
 });
 
 const capabilityIcons = {
-  "Precision CNC Machining": Settings,
-  "Fabricated Components": Wrench,
-  "Sub-Assembly Manufacturing": Boxes,
-  "OEM Supply Support": Factory,
-  "Export-Oriented Manufacturing": Globe2,
-  "Quality System Discipline": BadgeCheck,
+  "CNC Turning and Machining": Settings,
+  "Casting and Forging Machining": Factory,
+  "Grinding, Spline Rolling and Hardening": Flame,
+  "Sheet-Metal Fabrication": Layers3,
+  "Welding and Sub-Assembly": Wrench,
+  "Inspection and Gauging": Gauge,
 };
 
 function getCapabilityIcon(title: string) {
@@ -41,27 +42,27 @@ function getCapabilityIcon(title: string) {
 
 const qualityHighlights = [
   {
-    title: "ISO 9001:2015 and IATF 16949-aligned practices",
+    title: "ISO 9001 and IATF 16949 Certified",
     description:
-      "Quality practices aligned with ISO 9001:2015 and IATF 16949 expectations, supported by drawing-linked checks and detailed test procedures.",
+      "Our quality system is certified to ISO 9001 and IATF 16949, the automotive quality standard.",
     icon: BadgeCheck,
   },
   {
-    title: "Components up to 400 mm",
+    title: "Six Inspection Stages",
     description:
-      "Production capability suited to a broad mix of machined and fabricated automotive components.",
+      "Drawing review, incoming material, first-off approval, in-process checks, final inspection and batch records.",
+    icon: ClipboardCheck,
+  },
+  {
+    title: "CNC CMM Measurement",
+    description:
+      "Critical dimensions are measured on an Electronica CNC CMM with an 800 × 1,000 × 600 mm measuring volume.",
     icon: Ruler,
   },
   {
-    title: "5,200 m² facility",
+    title: "Kaizen and Kanban",
     description:
-      "An organized manufacturing footprint that supports process flow, output planning, and scalable execution.",
-    icon: Building2,
-  },
-  {
-    title: "Kanban and Kaizen discipline",
-    description:
-      "Continuous-improvement and production-flow practices that help reinforce consistency and responsiveness.",
+      "Shop-floor improvement and kanban routines reduce variability over time. Non-conformances get a root cause and a corrective action.",
     icon: RefreshCw,
   },
 ];
@@ -73,14 +74,14 @@ const aboutHighlights = [
     icon: Building2,
   },
   {
-    value: "5,200 m²",
-    label: "Manufacturing Footprint",
-    icon: Boxes,
+    value: "2 Plants",
+    label: "In Lucknow",
+    icon: Factory,
   },
   {
-    value: "200+",
-    label: "Employees",
-    icon: Users,
+    value: "24",
+    label: "CNC Machines",
+    icon: Settings,
   },
 ];
 
@@ -106,21 +107,21 @@ export default function HomePage() {
         <div className="container-site relative grid gap-8 py-12 sm:gap-10 sm:py-16 lg:min-h-[72vh] lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-20">
           <div>
             <div className="hero-fade-up inline-flex flex-wrap items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold tracking-wide text-slate-200 backdrop-blur-sm sm:gap-4 sm:px-6 sm:py-3 sm:text-base">
-              <span>OEM Manufacturing</span>
+              <span>Commercial Vehicles</span>
               <span className="text-slate-400">•</span>
-              <span>Precision Machining</span>
+              <span>Railways</span>
               <span className="text-slate-400">•</span>
-              <span>Global Export Supply</span>
+              <span>Defence</span>
             </div>
 
             <h1 className="hero-fade-up hero-fade-up-delay-1 mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:mt-8 sm:text-5xl md:text-6xl lg:text-7xl">
-              Precision Automotive Components Built for Reliable Supply
+              Machined Components, Sheet-Metal Parts and Assemblies
             </h1>
 
             <p className="hero-fade-up hero-fade-up-delay-2 mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg md:text-xl md:leading-8">
-              Stallion Auto Parts manufactures precision-machined and fabricated
-              automotive components for OEMs, industrial buyers, and export
-              customers who need dependable quality and responsive manufacturing.
+              We make steering spindles, wheel hubs, steering columns, pedal assemblies and
+              welded sub-assemblies to customer drawings, in two plants in Lucknow. Our
+              quality system is certified to ISO 9001 and IATF 16949.
             </p>
 
             <div className="hero-fade-up hero-fade-up-delay-3 mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
@@ -161,10 +162,10 @@ export default function HomePage() {
                   </div>
                   <div className="absolute bottom-3 right-3 rounded-2xl border border-white/10 bg-slate-950/65 px-3 py-2.5 text-right backdrop-blur-sm sm:bottom-4 sm:right-4 sm:px-4 sm:py-3">
                     <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-slate-400">
-                      Capability Base
+                      CNC Machines
                     </div>
                     <div className="mt-2 text-lg font-semibold text-white">
-                      Precision Production
+                      24 in Plant 1
                     </div>
                   </div>
                 </div>
@@ -177,10 +178,10 @@ export default function HomePage() {
                   </div>
                   <div>
                     <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                      Headquarters
+                      Two Plants
                     </div>
                     <div className="mt-1 text-base font-medium text-slate-100">
-                      Lucknow, India
+                      Chinhat–Dewa Road, Lucknow, India
                     </div>
                   </div>
                 </div>
@@ -193,11 +194,12 @@ export default function HomePage() {
       <section className="border-b border-slate-200 bg-white py-8 sm:py-10">
         <div className="container-site">
           <div className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Trusted by leading OEMs and defence customers
+            Customers
           </div>
           <p className="mt-2 max-w-2xl text-base leading-7 text-slate-600">
-            Supplying machined components and assemblies to India&apos;s largest vehicle manufacturers,
-            defence customers, and global industrial buyers for over {yearsInBusiness()} years.
+            We have supplied machined components and assemblies to vehicle manufacturers, their
+            Tier-1 suppliers, defence production units, Indian Railways and industrial buyers
+            since 1995.
           </p>
 
           <TrustedPartnersRibbon partners={trustedPartners} />
@@ -209,7 +211,7 @@ export default function HomePage() {
           <div>
             <SectionHeading
               eyebrow="About"
-              title="A precision manufacturing partner built for OEM consistency, scalable production, and dependable supply."
+              title="Family-Owned Manufacturer in Lucknow Since 1995"
             />
 
             <div className="mt-10 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
@@ -233,20 +235,18 @@ export default function HomePage() {
           <div className="space-y-6 lg:pt-20">
             <div className="space-y-5 text-lg leading-8 text-slate-600">
               <p>
-                Founded in 1995, Stallion Auto Parts has grown into a trusted manufacturing
-                partner for customers that value repeatability, responsiveness, and long-term
-                supply confidence.
+                Stallion Auto Parts was founded in 1995 by the late V.K. Khanna and is run today by
+                Managing Director Bharat Khanna.
               </p>
               <p>
-                The company combines precision machining, fabrication, and organized production
-                practices to deliver automotive components that meet demanding quality and delivery
-                expectations, including coordinated support for bought-out and supplier-linked
-                items where broader assemblies require them.
+                Plant 1 does CNC turning and machining, grinding, spline rolling and induction
+                hardening. Plant 2 does laser and plasma cutting, pressing, bending, welding and
+                assembly. A part can go from casting, forging, bar or sheet to a finished, inspected
+                sub-assembly without leaving Stallion.
               </p>
               <p>
-                Whether the requirement is for OEM programs, industrial buyers, or export supply,
-                Stallion is positioned to support evolving volumes with practical manufacturing
-                capability and a quality-focused operating mindset.
+                We work from customer drawings, for new-part development and for repeat series
+                supply, and source bought-out items where an assembly needs them.
               </p>
             </div>
 
@@ -289,8 +289,8 @@ export default function HomePage() {
         <div className="container-site">
           <SectionHeading
             eyebrow="Capabilities"
-            title="Built around precision, production discipline, and dependable customer support"
-            description="Stallion brings together machining, fabrication, assembly, and supply support to serve OEM buyers, sourcing teams, and export customers with confidence."
+            title="Processes We Run In-House"
+            description="Machining, grinding, induction hardening, sheet-metal fabrication, welding and assembly, across two plants."
           />
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -322,8 +322,8 @@ export default function HomePage() {
         <div className="container-site">
           <SectionHeading
             eyebrow="Products"
-            title="Representative automotive components across machining, fabrication, and assemblies"
-            description="A sample of the component categories Stallion supports for OEM buyers, industrial customers, and export programs."
+            title="Components We Make"
+            description="All parts are made to customer drawings, in carbon, alloy and stainless steel, SG iron and cast steel."
           />
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -371,12 +371,13 @@ export default function HomePage() {
             <SectionHeading
               tone="dark"
               eyebrow="Quality"
-              title="Quality systems built to support repeatability, consistency, and buyer confidence"
-              description="Stallion’s quality approach is shaped around process discipline, measurable manufacturing control, and steady support for OEM and export expectations."
+              title="How We Check Every Batch"
+              description="Every component is inspected against the customer’s drawing and tolerance requirements, and no job leaves without being measured against the specification it was made to."
             />
             <p className="max-w-xl text-lg leading-8 text-slate-300">
-              From documented operating practices to continuous improvement habits, the emphasis is
-              on reducing execution risk and supporting dependable component supply over time.
+              Shafts, ground bores and turned parts are gauged before release, closer-tolerance
+              operations have dedicated gauges, and inspection reports and material certificates
+              travel with the batch.
             </p>
 
             <div>

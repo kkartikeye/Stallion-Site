@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Manufacturing Capabilities",
   description:
-    "Explore Stallion Auto Parts capabilities across CNC machining, grinding, induction hardening, fabrication, finishing operations, and drawing-led manufacturing support.",
+    "CNC turning to Ø700 mm, machining centres, grinding, spline rolling, induction hardening, fibre-laser cutting, 400 t pressing, welding and assembly across two plants in Lucknow.",
   path: "/capabilities",
   image: "/images/machine-shop.png",
 });
@@ -23,30 +23,106 @@ const applicationCards: Array<{
   {
     title: "Truck and heavy-duty vehicles",
     description:
-      "Relevant for steering-side, clutch-side, driveline, and wheel-end components that need repeat manufacturing support.",
+      "Steering, clutch, driveline and wheel-end components for commercial-vehicle OEMs and their Tier-1 suppliers.",
     parts: ["Steering columns", "Gear shift levers", "Crown wheels", "Wheel hubs"],
     icon: Truck,
   },
   {
     title: "Bus and passenger transport",
     description:
-      "Supports column assemblies, pedal systems, housings, and hinge hardware used across bus programs.",
+      "Steering column assemblies, pedal assemblies, clutch housings and door hinges for bus programmes.",
     parts: ["Steering assemblies", "Pedal levers", "Clutch housings", "Hinges"],
     icon: BusFront,
   },
   {
-    title: "Rail and transport engineering",
+    title: "Railway coaches",
     description:
-      "Fits drawing-led machined and fabricated components for transport-linked programs that need dependable batch execution.",
-    parts: ["Machined shafts", "Brackets", "Mounting hardware", "Repeat batches"],
+      "Fabricated frames and sheet-metal parts for coach factories, cut, formed and welded in Plant 2.",
+    parts: ["Partition and ceiling frames", "Luggage rack frames", "Grille and mesh guard frames", "PAPIS boxes"],
     icon: TrainFront,
   },
   {
-    title: "OEM and industrial supply",
+    title: "Industrial and build-to-print",
     description:
-      "Suitable for build-to-print parts, buyer-specific CNC work, and export-linked production requirements.",
+      "Machined parts made to the customer's drawing, in carbon, alloy and stainless steel, SG iron and cast steel.",
     parts: ["Valve bodies", "Machined flanges", "Stainless steel shafts", "Precision turned parts"],
     icon: Factory,
+  },
+];
+
+const processCapabilities: Array<{
+  group: string;
+  rows: Array<{ process: string; capability: string; machines: string }>;
+}> = [
+  {
+    group: "Machining · Plant 1",
+    rows: [
+      {
+        process: "CNC vertical turning",
+        capability: "Up to Ø700 mm diameter and 800 mm height",
+        machines: "BFW BVL 700H, Diedesheim and Saginaw twin-spindle VTLs",
+      },
+      {
+        process: "CNC turning",
+        capability: "Up to Ø550 mm; shafts up to 1,000 mm long",
+        machines: "Okuma, HMT, LMW and Ace CNC lathes",
+      },
+      {
+        process: "Machining centres",
+        capability: "Vertical, up to 600 × 450 × 400 mm travel; horizontal, 400 × 400 mm pallet",
+        machines: "6 BFW Agni BMV 45 VMCs, Chiron FZ 12 W, Leadwell; Famup M400 HMC",
+      },
+      {
+        process: "Machining of castings",
+        capability: "SG iron and cast steel; bores to IT7 and Ra 1.6 µm; face runout 0.03 mm; hole position Ø0.10 mm",
+        machines: "VTLs and VMCs; Electronica CNC CMM",
+      },
+    ],
+  },
+  {
+    group: "Finishing and Heat Treatment · Plant 1",
+    rows: [
+      {
+        process: "Grinding",
+        capability: "Cylindrical up to Ø270 mm; angular-head with in-process gauging; centreless; surface",
+        machines: "Landis with Marposs gauging, Studer, Fortuna",
+      },
+      {
+        process: "Spline rolling and broaching",
+        capability: "Cold-rolled splines and serrations up to Ø63 mm; broaching up to Ø60 × 1,000 mm",
+        machines: "Praga 180 t spline roller; Klöckner broaches",
+      },
+      {
+        process: "Induction hardening",
+        capability: "Ø10–250 mm, case depth 0.5–7.0 mm; tempering and phosphating in-house",
+        machines: "3 CNC machines, 100 kW each (Inductotherm, Supertherm)",
+      },
+    ],
+  },
+  {
+    group: "Sheet Metal, Welding and Assembly · Plant 2",
+    rows: [
+      {
+        process: "Cutting",
+        capability: "Fibre laser; plasma up to 40 mm plate; shearing 10 mm × 3,100 mm",
+        machines: "Bodor 6 kW fibre laser, Hypertherm HD plasma, CNC shear",
+      },
+      {
+        process: "Pressing and bending",
+        capability: "Presses from 20 t to 400 t; press brake 160 t, 3 m; tube bending up to Ø70 mm",
+        machines: "Verson 400 t press, CNC press brake, 5-axis CNC tube bender",
+      },
+      {
+        process: "Welding",
+        capability: "MIG, TIG and long-reach spot welding",
+        machines: "ESAB MIG and TIG sets, 250 kVA spot welder",
+      },
+      {
+        process: "Assembly",
+        capability: "Steering columns, pedal assemblies, hinges and welded structures, with bought-out sheet-metal, rubber and plastic parts",
+        machines: "Fixtures built in our tool room",
+      },
+    ],
   },
 ];
 
@@ -80,7 +156,7 @@ export default function CapabilitiesPage() {
     <>
       <PageHero
         title="Capabilities"
-        description="Machining, grinding, hardening, finishing, fabrication, and drawing-led support for steering, control-linkage, driveline, wheel-end, and buyer-specific CNC component programs."
+        description="Machining, grinding and heat treatment in Plant 1; sheet-metal fabrication, welding and assembly in Plant 2. A part goes from casting, forging, bar or sheet to a finished, inspected sub-assembly without leaving Stallion."
         imageSrc="/images/machine-shop.png"
         imageAlt="Machine shop floor with CNC and production equipment at Stallion Auto Parts"
         imageLegend="Manufacturing Capabilities"
@@ -90,8 +166,8 @@ export default function CapabilitiesPage() {
         <div className="container-site">
           <SectionHeading
             eyebrow="Capability Overview"
-            title="Built around real manufacturing routes, not generic machine claims."
-            description="The strongest fit is for steering-side, control-linkage, driveline, wheel-end, and build-to-print CNC components that need repeat production discipline."
+            title="Machines in Plants 1 and 2"
+            description="The process routes and main machines below are what we run today. Capacities are the largest part each machine takes."
           />
 
           <div className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-2">
@@ -145,14 +221,53 @@ export default function CapabilitiesPage() {
         </div>
       </section>
 
+      <section className="pb-14 sm:pb-16">
+        <div className="container-site">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
+            Process Capability and Main Machines
+          </h2>
+          <div className="mt-6 space-y-8">
+            {processCapabilities.map((group) => (
+              <div key={group.group}>
+                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                  {group.group}
+                </div>
+                <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                  <table className="w-full min-w-[720px] text-left text-sm">
+                    <thead className="bg-slate-100 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">
+                      <tr>
+                        <th scope="col" className="w-[22%] px-4 py-3">Process</th>
+                        <th scope="col" className="w-[43%] px-4 py-3">Capability</th>
+                        <th scope="col" className="px-4 py-3">Main machines</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 text-slate-700">
+                      {group.rows.map((row) => (
+                        <tr key={row.process} className="align-top">
+                          <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                            {row.process}
+                          </th>
+                          <td className="px-4 py-3 leading-6">{row.capability}</td>
+                          <td className="px-4 py-3 leading-6">{row.machines}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CapabilityServices />
 
       <section className="section-space">
         <div className="container-site">
           <SectionHeading
             eyebrow="Applications"
-            title="Representative application areas."
-            description="Where Stallion's manufacturing capability is most often applied across vehicle and engineering programs."
+            title="Where Our Parts Are Used"
+            description="The sectors we supply and typical parts for each."
           />
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">

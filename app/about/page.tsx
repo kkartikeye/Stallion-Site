@@ -5,6 +5,7 @@ import {
   Compass,
   Cog,
   Crosshair,
+  Factory,
   HeartHandshake,
   ShieldCheck,
   TrendingUp,
@@ -19,7 +20,7 @@ import { siteConfig, yearsInBusiness } from "@/lib/site";
 export const metadata = createPageMetadata({
   title: "About Us",
   description:
-    "Learn about Stallion Auto Parts, its manufacturing base in Lucknow, quality-led operating approach, and long-term OEM supply focus.",
+    "Stallion Auto Parts was founded in Lucknow in 1995. Two plants make machined components, sheet-metal parts and assemblies for commercial-vehicle, railway and defence customers.",
   path: "/about",
   image: "/images/workforce-thumbsup.png",
 });
@@ -32,38 +33,38 @@ const companyHighlights = [
   },
   {
     value: "5,200 m²",
-    label: "Facility size",
+    label: "Manufacturing space, both plants",
     icon: Boxes,
   },
   {
-    value: "200+",
-    label: "Employees",
-    icon: Users,
+    value: "2 Plants",
+    label: "Chinhat–Dewa Road, Lucknow",
+    icon: Factory,
   },
   {
-    value: "ISO 9001:2015 and IATF 16949-aligned",
-    label: "Quality discipline",
-    icon: Cog,
+    value: "ISO 9001 and IATF 16949",
+    label: "Certified",
+    icon: BadgeCheck,
   },
 ];
 
 const operatingStrengths = [
   {
-    title: "Precision manufacturing",
+    title: "In-house processes",
     description:
-      "CNC machining, fabrication, grinding, induction hardening, and sub-assembly support come together to deliver consistent component quality.",
+      "CNC machining, grinding, induction hardening, sheet-metal fabrication, welding and assembly all run in our own plants.",
     icon: Cog,
   },
   {
     title: "Practical production discipline",
     description:
-      "The operating approach reflects structured process control, kanban-led supply thinking, and continuous-improvement habits on the shop floor.",
+      "Go/no-go gauges at each operation, kanban supply and kaizen routines on the shop floor, and a root cause and corrective action for every non-conformance.",
     icon: BadgeCheck,
   },
   {
-    title: "Customer-specific execution",
+    title: "Built to your drawing",
     description:
-      "The business is set up to adapt products, tooling, and manufacturing methods around customer drawings, requirements, and volume needs.",
+      "Tooling, fixtures and machining routes are set up around each customer's drawing, material specification and batch size.",
     icon: Users,
   },
 ];
@@ -92,7 +93,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="About Us"
-        description={`${yearsInBusiness()} years of precision manufacturing from Lucknow, India for OEM, industrial, and export customers.`}
+        description={`${yearsInBusiness()} years of machining, fabrication and assembly in Lucknow, India, for commercial-vehicle, railway, defence and industrial customers.`}
         imageSrc="/images/workforce-thumbsup.png"
         imageAlt="Stallion Auto Parts team members standing together at the facility"
         tertiaryAction={{
@@ -109,11 +110,11 @@ export default function AboutPage() {
               Who We Are
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">
-              An engineering-led manufacturing business built for consistency, responsiveness, and long-term supply support.
+              Who We Are and What We Make
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
-              Stallion combines in-house machining, fabrication, and assembly with the quality
-              discipline that long-term OEM programs require.
+              Machined components, sheet-metal parts and welded sub-assemblies, made to customer
+              drawings in two plants in Lucknow.
             </p>
 
             <div className="mt-8 flex justify-start">
@@ -157,17 +158,16 @@ export default function AboutPage() {
               customer trust through consistent execution, not claims.
             </p>
             <p>
-              Over three decades, that foundation has grown into a dependable production partner
-              for customers who value repeatability, practical problem-solving, and long-term
-              supply confidence. The business manufactures machined components, fabricated parts,
-              and sub-assemblies for automotive and allied engineering applications, combining
-              in-house machining capability with a disciplined production setup.
+              Over three decades the company has grown into a production partner for customers who
+              value repeatability, practical problem-solving and long-term supply. Today, under
+              Managing Director Bharat Khanna, Stallion supplies vehicle manufacturers, Tier-1
+              suppliers, defence factories, Indian Railways and industrial buyers.
             </p>
             <p>
-              Today, under the leadership of Bharat Khanna, Stallion continues to serve customers
-              looking for a manufacturing partner that responds to drawings, development
-              requirements, repeat production, and commercial supply expectations with consistency
-              and accountability.
+              Our operations are spread across two plants on Chinhat–Dewa Road. Plant 1 handles
+              CNC turning and machining, grinding, spline rolling and induction hardening. Plant 2
+              handles sheet-metal cutting, pressing, bending, welding and assembly. Our quality
+              system is certified to ISO 9001 and IATF 16949.
             </p>
 
             <div className="grid gap-4 pt-2 md:grid-cols-2">
@@ -208,12 +208,12 @@ export default function AboutPage() {
               How We Operate
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">
-              Manufacturing capability supported by process control, design thinking, and practical execution.
+              How We Work on a New Part
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
-              From CNC machining and grinding to induction hardening, tooling support, and
-              customer-specific process adaptation, Stallion is built to translate engineering
-              requirements into reliable production output.
+              We agree critical features at drawing review, build fixtures in our own tool room,
+              and sign off the first part before the batch runs. One BFW VMC is kept for new-part
+              development and PPAP runs.
             </p>
             <div className="mt-6">
               <div className="text-sm font-medium uppercase tracking-[0.16em] text-slate-500">

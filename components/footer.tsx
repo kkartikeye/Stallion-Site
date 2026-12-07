@@ -21,7 +21,7 @@ export function Footer() {
       }
     : {
         eyebrow: "Stallion Auto Parts",
-        title: "Precision manufacturing support for OEM, industrial, and export programs.",
+        title: "Machined components, sheet-metal parts and assemblies, made in Lucknow since 1995.",
         button: "Start an RFQ",
       };
 
@@ -69,7 +69,7 @@ export function Footer() {
               <div className="text-lg font-semibold text-slate-950">{siteConfig.name}</div>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-7 text-slate-600">
-              OEM-grade machined components and sub-assemblies for global automotive supply chains.
+              {siteConfig.description}
             </p>
           </div>
 
@@ -109,20 +109,20 @@ export function Footer() {
 
           <div>
             <div className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
-              Credibility
+              At a Glance
             </div>
             <div className="mt-4 space-y-4 text-sm leading-7 text-slate-700">
               <div className="inline-flex items-center gap-3">
                 <Factory className="h-4 w-4 text-slate-400" />
-                Precision machining and fabrication
+                Two plants, 24 CNC machines
               </div>
               <div className="inline-flex items-center gap-3">
                 <BadgeCheck className="h-4 w-4 text-slate-400" />
-                OEM-ready quality discipline
+                ISO 9001 and IATF 16949 certified
               </div>
               <div className="inline-flex items-center gap-3">
                 <PhoneCall className="h-4 w-4 text-slate-400" />
-                Direct RFQ and sourcing discussions
+                Send a drawing for a quote
               </div>
             </div>
           </div>
@@ -141,9 +141,14 @@ export function Footer() {
                   </div>
                   <div>
                     <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                      Address
+                      Addresses
                     </div>
-                    <div className="mt-1 text-sm leading-6 text-slate-700">{siteConfig.address}</div>
+                    {siteConfig.plants.map((plant) => (
+                      <div key={plant.name} className="mt-1 text-sm leading-6 text-slate-700">
+                        <span className="font-medium text-slate-900">{plant.name}:</span>{" "}
+                        {plant.streetAddress}, {siteConfig.city} {siteConfig.postalCode}
+                      </div>
+                    ))}
                   </div>
                 </div>
 

@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   // a default here would point every other route (including 404s) at "/".
   keywords: [
     "Stallion Auto Parts",
-    "automotive components manufacturer India",
-    "OEM machining India",
-    "precision automotive components",
-    "sub-assembly manufacturing",
-    "export automotive parts India",
+    "automotive components manufacturer Lucknow",
+    "CNC machining Lucknow",
+    "commercial vehicle components India",
+    "sheet metal fabrication Lucknow",
+    "IATF 16949 certified supplier India",
   ],
   openGraph: {
     title: siteConfig.name,
@@ -72,14 +72,16 @@ export default function RootLayout({
     logo: new URL(siteConfig.logoPath, siteConfig.url).toString(),
     email: siteConfig.email,
     telephone: siteConfig.phoneHref,
-    address: {
+    address: siteConfig.plants.map((plant) => ({
       "@type": "PostalAddress",
-      streetAddress: "D-3, UPSIDC Industrial Area, Chinhut Dewa Road",
-      addressLocality: "Lucknow",
-      postalCode: "226019",
-      addressRegion: "Uttar Pradesh",
+      name: plant.name,
+      streetAddress: plant.streetAddress,
+      addressLocality: siteConfig.city,
+      postalCode: siteConfig.postalCode,
+      addressRegion: siteConfig.region,
       addressCountry: "IN",
-    },
+    })),
+    foundingDate: "1995",
     contactPoint: [
       {
         "@type": "ContactPoint",
