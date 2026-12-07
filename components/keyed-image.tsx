@@ -108,14 +108,14 @@ export function KeyedImage({ alt, className, src }: KeyedImageProps) {
         aria-hidden={!ready}
         aria-label={alt}
         role="img"
-        className={`${className ?? ""} ${ready ? "block" : "hidden"}`}
+        className={`${className ?? ""}     ${ready ? "block" : "hidden"}`}
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={alt}
         aria-hidden={ready}
-        className={`${className ?? ""} ${ready ? "hidden" : "block"}`}
+        className={`${className ?? ""}     ${ready ? "hidden" : "block"}`}
       />
     </>
   );

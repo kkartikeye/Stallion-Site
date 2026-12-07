@@ -6,9 +6,9 @@ export function StatGrid() {
       {stats.map((item) => (
         <div
           key={item.label}
-          className="min-w-0 rounded-2xl border border-white/10 bg-white/10 px-5 py-5 backdrop-blur-md transition hover:bg-white/15 sm:px-6"
+          className="min-w-0 border border-white/10 bg-white/10 px-5 py-5 backdrop-blur-md transition hover:bg-white/15 sm:px-6"
         >
-          <div className="break-words text-sm font-semibold uppercase tracking-wide text-slate-200">
+          <div className="break-words text-sm font-semibold font-mono uppercase tracking-[0.08em] text-hairline">
             {item.label}
           </div>
 

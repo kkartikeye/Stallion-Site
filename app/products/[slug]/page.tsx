@@ -240,7 +240,7 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
         <div className="container-site">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-slate-950"
+            className="inline-flex items-center gap-2 text-sm font-medium text-graphite transition hover:text-steel"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Products
@@ -249,18 +249,18 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
 
         <div className="container-site mt-8 grid gap-8 xl:grid-cols-[0.92fr_1.08fr] xl:items-start">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 sm:text-sm sm:tracking-[0.2em]">
+            <p className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite sm:text-sm">
               {family.eyebrow}
             </p>
-            <h2 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl md:text-5xl">
+            <h2 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-steel sm:text-4xl md:text-5xl">
               {family.overviewTitle}
             </h2>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-graphite sm:text-lg sm:leading-8">
               {primarySummary}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <div className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-700">
+              <div className="inline-flex min-h-11 items-center border border-hairline bg-paper px-4 py-2.5 text-sm font-medium text-graphite">
                 {family.details.length} representative products
               </div>
               {familyReferenceBadges.map((badge) => {
@@ -269,7 +269,7 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
                 return (
                   <div
                     key={`${family.slug}-${badge.label}`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                    className="inline-flex min-h-11 items-center gap-2 border border-hairline bg-paper px-4 py-2.5 text-sm font-semibold text-graphite"
                   >
                     <Icon className="h-4 w-4" strokeWidth={1.9} />
                     <span>{badge.label}</span>
@@ -283,12 +283,12 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
             {summaryHighlights.map((item) => (
               <div
                 key={item.label}
-                className="rounded-[1.4rem] border border-slate-200 bg-white p-5 shadow-sm"
+                className="border border-hairline bg-white p-5"
               >
-                <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                <div className="text-[10px] font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
                   {item.label}
                 </div>
-                <div className="mt-2 text-sm font-medium leading-7 text-slate-950 sm:text-base">
+                <div className="mt-2 text-sm font-medium leading-7 text-steel sm:text-base">
                   {item.value}
                 </div>
               </div>
@@ -297,18 +297,18 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
         </div>
       </section>
 
-      <section className="bg-slate-50 section-space">
+      <section className="bg-paper section-space">
         <div className="container-site">
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <div className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
                 Representative Products
               </div>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-steel sm:text-3xl">
                 Products within {family.eyebrow}
               </h2>
             </div>
-            <div className="text-sm text-slate-500">{family.details.length} products</div>
+            <div className="text-sm text-graphite">{family.details.length} products</div>
           </div>
 
           <div className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -319,10 +319,10 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
               return (
                 <div
                   key={item.name}
-                  className="group card-lift flex h-full flex-col overflow-hidden rounded-[1.7rem] border border-slate-200 bg-white shadow-sm"
+                  className="group card-lift flex h-full flex-col overflow-hidden border border-hairline bg-white"
                 >
                   {item.imageSrc ? (
-                    <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-bone">
                       <Image
                         src={item.imageSrc}
                         alt={item.imageAlt ?? item.name}
@@ -335,7 +335,7 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
 
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="min-w-0">
-                      <div className="text-xl font-semibold tracking-tight text-slate-950 sm:min-h-[3.5rem]">
+                      <div className="text-xl font-semibold tracking-tight text-steel sm:min-h-[3.5rem]">
                         {item.name}
                       </div>
 
@@ -346,7 +346,7 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
                           return (
                             <div
                               key={`${item.name}-${badge.label}`}
-                              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700"
+                              className="inline-flex min-h-9 items-center gap-2 border border-hairline bg-paper px-3 py-1.5 text-xs font-semibold text-graphite"
                             >
                               <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
                               <span>{badge.label}</span>
@@ -363,17 +363,17 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
                         return (
                           <div
                             key={`${item.name}-${spec.label}`}
-                            className="flex h-full rounded-[1.2rem] border border-slate-200 bg-slate-50 p-3.5"
+                            className="flex h-full border border-hairline bg-paper p-3.5"
                           >
                             <div className="flex h-full items-start gap-3">
-                              <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-white text-slate-900 shadow-sm">
+                              <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-white text-ink">
                                 <Icon className="h-4 w-4" strokeWidth={1.8} />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                                <div className="text-[10px] font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
                                   {spec.label}
                                 </div>
-                                <div className="mt-1 text-sm font-medium leading-6 text-slate-900">
+                                <div className="mt-1 text-sm font-medium leading-6 text-ink">
                                   {spec.value}
                                 </div>
                               </div>
@@ -384,17 +384,17 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
                     </div>
 
                     <div className="mt-auto pt-6">
-                      <div className="grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-2">
+                      <div className="grid gap-3 border-t border-hairline pt-5 sm:grid-cols-2">
                         <Link
                           href={`/products/${family.slug}/${getProductSlug(item.name)}`}
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+                          className="inline-flex w-full items-center justify-center gap-2 bg-steel px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
                         >
                           Learn More
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                         <Link
                           href={`/contact?inquiryType=${encodeURIComponent("Request a Quote")}&productFamily=${encodeURIComponent(family.eyebrow)}&message=${encodeURIComponent(`I would like to request a quote for ${item.name}.`)}`}
-                          className="inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                          className="inline-flex w-full items-center justify-center border border-hairline bg-paper px-4 py-3 text-center text-sm font-medium text-graphite transition hover:bg-bone"
                         >
                           Inquire About This Product
                         </Link>
@@ -407,14 +407,14 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
           </div>
 
           {productsWithoutImages.length > 0 ? (
-            <div className="mt-10 rounded-[1.8rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            <div className="mt-10 border border-hairline bg-white p-6 sm:p-7">
+              <div className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
                 Additional Product Coverage
               </div>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">
+              <h3 className="mt-3 text-xl font-semibold tracking-tight text-steel sm:text-2xl">
                 Also supported within {family.eyebrow}
               </h3>
-              <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
+              <p className="mt-3 max-w-3xl text-base leading-7 text-graphite">
                 These parts are also manufactured within this family. Open one for its key
                 specifications, or send your drawing for a quote.
               </p>
@@ -423,7 +423,7 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
                   <Link
                     key={`${family.slug}-${item.name}`}
                     href={`/products/${family.slug}/${getProductSlug(item.name)}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-950"
+                    className="inline-flex items-center gap-1.5 border border-hairline bg-paper px-4 py-2 text-sm font-medium text-graphite transition hover:border-mist hover:text-steel"
                   >
                     {item.name}
                     <ArrowRight className="h-3.5 w-3.5" />

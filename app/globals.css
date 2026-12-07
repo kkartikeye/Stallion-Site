@@ -1,8 +1,38 @@
 @import "tailwindcss";
 
+/* Brand kit (16 Nov 2026): Steel Blue is the brand, Gauge Green means
+   measured, everything else is ink on white. Square corners, no shadows. */
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-plex-sans), Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), Consolas, ui-monospace, monospace;
+
+  --color-steel: #2b4c6f;
+  --color-steel-deep: #22405e;
+  --color-ink: #111417;
+  --color-graphite: #4a5158;
+  --color-gauge: #0b6b4f;
+  --color-paper: #f6f4ef;
+  --color-bone: #efece5;
+  --color-hairline: #d9d4c8;
+  --color-haze: #d3dce5;
+  --color-mist: #afc0d1;
+
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -10,8 +40,7 @@
 body {
   font-family: var(--font-sans);
   background: #ffffff;
-  color: #09111f;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  color: #111417;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -24,15 +53,14 @@ select {
 }
 
 ::selection {
-  background: #0f172a;
-  color: #f8fafc;
+  background: #2b4c6f;
+  color: #ffffff;
 }
 
 /* Visible, consistent keyboard focus everywhere */
 :focus-visible {
-  outline: 2px solid #0f172a;
+  outline: 2px solid #2b4c6f;
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 h1,
@@ -73,16 +101,7 @@ p {
 }
 
 .card-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.22);
-  border-color: rgba(100, 116, 139, 0.45);
-}
-
-@media (hover: none) {
-  .card-lift:hover {
-    transform: none;
-    box-shadow: none;
-  }
+  border-color: #2b4c6f;
 }
 
 /* Image zoom inside cards (pair with `group` on the card) */

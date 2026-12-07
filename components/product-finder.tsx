@@ -81,40 +81,40 @@ export function ProductFinder({ products }: ProductFinderProps) {
   const visibleResults = isFiltering ? results : [];
 
   const chipClass = (active: boolean) =>
-    `btn-press inline-flex min-h-10 items-center rounded-full border px-4 py-2 text-sm font-medium transition ${
+    `btn-press inline-flex min-h-10 items-center border px-4 py-2 text-sm font-medium transition ${
       active
-        ? "border-slate-950 bg-slate-950 text-white"
-        : "border-slate-200 bg-white text-slate-700 hover:border-slate-400 hover:text-slate-950"
+        ? "border-steel bg-steel text-white"
+        : "border-hairline bg-white text-graphite hover:border-mist hover:text-steel"
     }`;
 
   return (
-    <div className="rounded-[1.8rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+    <div className="border border-hairline bg-white p-5 sm:p-7">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <div className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
             Product Finder
           </div>
-          <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">
+          <h3 className="mt-2 text-xl font-semibold tracking-tight text-steel sm:text-2xl">
             Search {products.length} representative products
           </h3>
         </div>
 
         <label className="relative block w-full lg:max-w-sm">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mist" />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by part name or family..."
             aria-label="Search products"
-            className="w-full rounded-2xl border border-slate-300 py-3 pl-11 pr-10 text-slate-900 outline-none transition focus:border-slate-900"
+            className="w-full border border-haze py-3 pl-11 pr-10 text-ink outline-none transition focus:border-ink"
           />
           {query ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              className="absolute right-3 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center text-graphite transition hover:bg-bone hover:text-graphite"
             >
               <X className="h-4 w-4" />
             </button>
@@ -153,19 +153,19 @@ export function ProductFinder({ products }: ProductFinderProps) {
       </div>
 
       {isFiltering ? (
-        <div className="mt-6 border-t border-slate-200 pt-6" aria-live="polite">
-          <div className="text-sm text-slate-500">
+        <div className="mt-6 border-t border-hairline pt-6" aria-live="polite">
+          <div className="text-sm text-graphite">
             {results.length === 0
               ? "No products match — try a different term or family."
               : `${results.length} matching product${results.length === 1 ? "" : "s"}`}
           </div>
 
           {results.length === 0 ? (
-            <div className="mt-4 flex items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-sm text-slate-600">
-              <PackageSearch className="h-5 w-5 shrink-0 text-slate-400" />
+            <div className="mt-4 flex items-center gap-3 border border-dashed border-haze bg-paper px-5 py-6 text-sm text-graphite">
+              <PackageSearch className="h-5 w-5 shrink-0 text-mist" />
               Can&apos;t find a specific part? Many drawing-led components aren&apos;t
               listed —{" "}
-              <Link href="/contact" className="link-underline font-medium text-slate-900">
+              <Link href="/contact" className="link-underline font-medium text-ink">
                 send us your requirement
               </Link>
               .
@@ -176,9 +176,9 @@ export function ProductFinder({ products }: ProductFinderProps) {
                 <li key={`${product.familySlug}-${product.productSlug}`}>
                   <Link
                     href={`/products/${product.familySlug}/${product.productSlug}`}
-                    className="group card-lift flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-3 pr-4"
+                    className="group card-lift flex items-center gap-4 border border-hairline bg-white p-3 pr-4"
                   >
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden bg-bone">
                       {product.imageSrc ? (
                         <Image
                           src={product.imageSrc}
@@ -188,20 +188,20 @@ export function ProductFinder({ products }: ProductFinderProps) {
                           className="card-zoom-image object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-slate-300">
+                        <div className="flex h-full w-full items-center justify-center text-haze">
                           <PackageSearch className="h-5 w-5" />
                         </div>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold text-slate-950">
+                      <div className="truncate text-sm font-semibold text-steel">
                         {product.name}
                       </div>
-                      <div className="mt-0.5 truncate text-xs text-slate-500">
+                      <div className="mt-0.5 truncate text-xs text-graphite">
                         {product.familyEyebrow}
                       </div>
                     </div>
-                    <ArrowRight className="arrow-nudge h-4 w-4 shrink-0 text-slate-400" />
+                    <ArrowRight className="arrow-nudge h-4 w-4 shrink-0 text-mist" />
                   </Link>
                 </li>
               ))}

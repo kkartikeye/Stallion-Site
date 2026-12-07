@@ -15,11 +15,11 @@ type BreadcrumbsProps = {
 export function Breadcrumbs({ items, tone = "light" }: BreadcrumbsProps) {
   const linkClass =
     tone === "dark"
-      ? "text-slate-400 transition hover:text-white"
-      : "text-slate-500 transition hover:text-slate-950";
+      ? "text-mist transition hover:text-white"
+      : "text-graphite transition hover:text-steel";
   const currentClass =
-    tone === "dark" ? "font-medium text-slate-200" : "font-medium text-slate-900";
-  const separatorClass = tone === "dark" ? "text-slate-600" : "text-slate-300";
+    tone === "dark" ? "font-medium text-hairline" : "font-medium text-ink";
+  const separatorClass = tone === "dark" ? "text-graphite" : "text-haze";
 
   return (
     <nav aria-label="Breadcrumb">

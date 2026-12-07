@@ -13,23 +13,23 @@ export function ContactCTA({ variant = "compact" }: ContactCTAProps) {
     return (
       <section className="section-space">
         <div className="container-site">
-          <div className="relative overflow-hidden rounded-[1.6rem] bg-slate-950 px-5 py-8 text-white sm:rounded-[2rem] sm:px-8 sm:py-10 md:px-10">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.15),_transparent_30%)]" />
+          <div className="relative overflow-hidden bg-steel px-5 py-8 text-white sm:px-8 sm:py-10 md:px-10">
+            <div className="absolute inset-0 bg-steel" />
 
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-3xl">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">
-                  Get Started
+                <p className="text-sm font-medium font-mono uppercase tracking-[0.08em] text-mist">
+                  Request a Quote
                 </p>
                 <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
-                  Start with an RFQ, sourcing requirement, or capability discussion.
+                  Send a Drawing for a Quote
                 </h2>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-                  Share your requirement and we will help move the conversation toward feasibility,
-                  quoting, or production support.
+                <p className="mt-4 max-w-2xl text-base leading-7 text-haze sm:text-lg sm:leading-8">
+                  Send the drawing, material and annual volume. We reply with a quote or
+                  questions, typically within 1 business day.
                 </p>
 
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-haze">
                   {brandSignals.slice(0, 3).map((item) => (
                     <div key={item}>{item}</div>
                   ))}
@@ -39,20 +39,20 @@ export function ContactCTA({ variant = "compact" }: ContactCTAProps) {
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <Link
                   href="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 bg-white px-5 py-3 text-sm font-semibold text-steel transition hover:-translate-y-0.5 sm:w-auto"
                 >
                   Request a Quote
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="inline-flex w-full items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10 sm:w-auto"
                 >
                   Email Us Directly
                 </a>
                 <a
                   href={`tel:${siteConfig.phoneHref}`}
-                  className="inline-flex items-center justify-center gap-2 text-sm text-slate-300"
+                  className="inline-flex items-center justify-center gap-2 text-sm text-haze"
                 >
                   <PhoneCall className="h-4 w-4" />
                   {siteConfig.phone}
@@ -68,26 +68,27 @@ export function ContactCTA({ variant = "compact" }: ContactCTAProps) {
   return (
     <section className="section-space">
       <div className="container-site">
-        <div className="relative overflow-hidden rounded-[1.6rem] bg-slate-950 px-5 py-8 text-white sm:rounded-[2rem] sm:px-8 sm:py-10 md:px-12 md:py-14">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(148,163,184,0.18),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.08),_transparent_28%)]" />
+        <div className="relative overflow-hidden bg-steel px-5 py-8 text-white sm:px-8 sm:py-10 md:px-12 md:py-14">
+          <div className="absolute inset-0 bg-steel" />
 
           <div className="relative grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-10">
             <div>
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">
-                Get Started
+              <p className="text-sm font-medium font-mono uppercase tracking-[0.08em] text-mist">
+                Request a Quote
               </p>
               <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
-                Start the conversation with an RFQ, sourcing requirement, or capability discussion.
+                Send a Drawing for a Quote
               </h2>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-                Share your component requirement, target volumes, or program context and we will
-                respond with the right next step for quoting, feasibility, or manufacturing fit.
+              <p className="mt-5 max-w-2xl text-base leading-7 text-haze sm:text-lg sm:leading-8">
+                Send the part drawing, material and heat-treatment specification, annual volume
+                and target dates. We reply with a quote or questions, typically within 1 business
+                day.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 sm:w-auto sm:justify-start"
+                  className="inline-flex w-full items-center justify-center gap-2 bg-white px-5 py-3 text-sm font-semibold text-steel transition hover:-translate-y-0.5 sm:w-auto sm:justify-start"
                 >
                   Request a Quote
                   <ArrowRight className="h-4 w-4" />
@@ -95,13 +96,13 @@ export function ContactCTA({ variant = "compact" }: ContactCTAProps) {
 
                 <Link
                   href="/capabilities"
-                  className="w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-center text-sm font-medium text-white transition hover:bg-white/10 sm:w-auto"
+                  className="w-full border border-white/15 bg-white/5 px-5 py-3 text-center text-sm font-medium text-white transition hover:bg-white/10 sm:w-auto"
                 >
                   Review Capabilities
                 </Link>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-haze">
                 {brandSignals.map((item) => (
                   <div key={item}>{item}</div>
                 ))}
@@ -109,9 +110,9 @@ export function ContactCTA({ variant = "compact" }: ContactCTAProps) {
             </div>
 
             <div className="grid gap-4">
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-6">
-                <div className="text-sm font-medium uppercase tracking-[0.16em] text-slate-400">
-                  Why buyers reach out
+              <div className="border border-white/10 bg-white/5 p-5 sm:p-6">
+                <div className="text-sm font-medium font-mono uppercase tracking-[0.08em] text-mist">
+                  At a Glance
                 </div>
                 <div className="mt-4 grid gap-4">
                   {credibilityHighlights.map((item) => (
@@ -119,10 +120,10 @@ export function ContactCTA({ variant = "compact" }: ContactCTAProps) {
                       key={item.label}
                       className="border-t border-white/8 pt-4 first:border-t-0 first:pt-0"
                     >
-                      <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                      <div className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-mist">
                         {item.label}
                       </div>
-                      <div className="mt-2 text-base leading-7 text-slate-200">
+                      <div className="mt-2 text-base leading-7 text-hairline">
                         {item.value}
                       </div>
                     </div>
@@ -130,13 +131,13 @@ export function ContactCTA({ variant = "compact" }: ContactCTAProps) {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-6">
+              <div className="border border-white/10 bg-white/5 p-5 sm:p-6">
                 <div className="flex items-start gap-4">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white">
+                  <div className="inline-flex h-11 w-11 items-center justify-center bg-white/10 text-white">
                     <PhoneCall className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-medium uppercase tracking-[0.16em] text-slate-400">
+                    <div className="text-sm font-medium font-mono uppercase tracking-[0.08em] text-mist">
                       Call
                     </div>
                     <a
@@ -149,13 +150,13 @@ export function ContactCTA({ variant = "compact" }: ContactCTAProps) {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-6">
+              <div className="border border-white/10 bg-white/5 p-5 sm:p-6">
                 <div className="flex items-start gap-4">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white">
+                  <div className="inline-flex h-11 w-11 items-center justify-center bg-white/10 text-white">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-medium uppercase tracking-[0.16em] text-slate-400">
+                    <div className="text-sm font-medium font-mono uppercase tracking-[0.08em] text-mist">
                       Email
                     </div>
                     <a

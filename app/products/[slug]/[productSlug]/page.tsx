@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="container-site">
           <Link
             href={`/products/${family.slug}`}
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-slate-950"
+            className="inline-flex items-center gap-2 text-sm font-medium text-graphite transition hover:text-steel"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to {family.eyebrow}
@@ -81,12 +81,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <div
-          className={`container-site mt-8 grid gap-8 lg:items-start ${
-            product.imageSrc ? "lg:grid-cols-[minmax(0,500px)_1fr]" : ""
-          }`}
+          className={`container-site mt-8 grid gap-8 lg:items-start ${product.imageSrc ? "lg:grid-cols-[minmax(0,500px)_1fr]" : "" }`}
         >
           {product.imageSrc ? (
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-hidden border border-hairline bg-white">
               {/* Source photos are 500x500, so show them uncropped at native size. */}
               <div className="relative aspect-square">
                 <Image
@@ -101,17 +99,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           ) : null}
 
-          <div className="rounded-[1.8rem] border border-slate-200 bg-slate-50 p-5 sm:p-6">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <div className="border border-hairline bg-paper p-5 sm:p-6">
+            <h2 className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
               Key specifications
             </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {product.specs.map((spec) => (
                 <div key={spec.label}>
-                  <div className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
+                  <div className="text-xs font-medium font-mono uppercase tracking-[0.08em] text-graphite">
                     {spec.label}
                   </div>
-                  <div className="mt-2 text-base font-medium leading-7 text-slate-950">
+                  <div className="mt-2 text-base font-medium leading-7 text-steel">
                     {spec.value}
                   </div>
                 </div>
@@ -121,7 +119,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <section className="bg-slate-50 section-space">
+      <section className="bg-paper section-space">
         <div className="container-site grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
             <SectionHeading
@@ -131,15 +129,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
             />
           </div>
 
-          <div className="rounded-[1.8rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-            <div className="rounded-[1.35rem] border border-slate-200 bg-slate-50 p-4 sm:p-5">
-              <div className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
+          <div className="border border-hairline bg-white p-5 sm:p-7">
+            <div className="border border-hairline bg-paper p-4 sm:p-5">
+              <div className="text-xs font-medium font-mono uppercase tracking-[0.08em] text-graphite">
                 Selected Product
               </div>
-              <div className="mt-2 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">
+              <div className="mt-2 text-xl font-semibold tracking-tight text-steel sm:text-2xl">
                 {product.name}
               </div>
-              <div className="mt-3 text-sm leading-7 text-slate-600">
+              <div className="mt-3 text-sm leading-7 text-graphite">
                 {family.eyebrow}
               </div>
             </div>
@@ -147,14 +145,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href={`/contact?inquiryType=${encodeURIComponent("Request a Quote")}&productFamily=${encodeURIComponent(family.eyebrow)}&message=${encodeURIComponent(`I would like to discuss ${product.name}.`)}`}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:w-auto sm:justify-start"
+                className="inline-flex w-full items-center justify-center gap-2 bg-steel px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:w-auto sm:justify-start"
               >
                 Request a Product Quote
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href={`/contact?inquiryType=${encodeURIComponent("Product Discussion")}&productFamily=${encodeURIComponent(family.eyebrow)}&message=${encodeURIComponent(`I would like to discuss ${product.name} for our application.`)}`}
-                className="inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 sm:w-auto sm:justify-start"
+                className="inline-flex w-full items-center justify-center border border-hairline bg-paper px-5 py-3 text-sm font-medium text-graphite transition hover:bg-bone sm:w-auto sm:justify-start"
               >
                 Start Product Inquiry
               </Link>

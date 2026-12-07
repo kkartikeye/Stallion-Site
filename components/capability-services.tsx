@@ -44,7 +44,7 @@ const services: CapabilityService[] = [
     imageAnchor: "object-center",
     imageScaleClassName: "scale-[1.12]",
     imageStageClassName:
-      "bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.98),rgba(235,241,247,0.88))]",
+      "bg-steel",
     imageBlendMode: "multiply",
     families: [
       { label: "Steering systems", href: "/products/steering-systems" },
@@ -94,7 +94,7 @@ const services: CapabilityService[] = [
     imageAnchor: "object-center",
     imageScaleClassName: "scale-[1.08]",
     imageStageClassName:
-      "bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.98),rgba(231,237,243,0.84))]",
+      "bg-steel",
     imageBlendMode: "multiply",
     families: [
       { label: "Driveline components", href: "/products/crown-wheels-and-gears" },
@@ -119,7 +119,7 @@ const services: CapabilityService[] = [
     imageAnchor: "object-center",
     imageScaleClassName: "scale-[1.12]",
     imageStageClassName:
-      "bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.98),rgba(235,241,247,0.88))]",
+      "bg-steel",
     imageBlendMode: "multiply",
     families: [
       { label: "Lever and pedal systems", href: "/products/lever-and-pedal-systems" },
@@ -145,7 +145,7 @@ const services: CapabilityService[] = [
     imageAnchor: "object-center",
     imageScaleClassName: "scale-[1.12]",
     imageStageClassName:
-      "bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.98),rgba(235,241,247,0.88))]",
+      "bg-steel",
     imageBlendMode: "multiply",
     families: [
       { label: "Steering systems", href: "/products/steering-systems" },
@@ -162,22 +162,22 @@ export function CapabilityServices() {
   const Icon = active.icon;
 
   return (
-    <section className="bg-slate-50 section-space">
+    <section className="bg-paper section-space">
       <div className="container-site">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500 sm:text-sm sm:tracking-[0.2em]">
+          <p className="text-xs font-medium font-mono uppercase tracking-[0.08em] text-graphite sm:text-sm">
             Manufacturing Services
           </p>
-          <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
+          <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-steel sm:text-3xl md:text-4xl">
             Which Process Route Fits Your Part
           </h2>
-          <p className="mt-4 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+          <p className="mt-4 text-base leading-7 text-graphite md:text-lg md:leading-8">
             Select a core manufacturing route to see where it fits, which parts it supports, and
             which product families it connects to.
           </p>
         </div>
 
-        <div className="mt-10 border-b border-slate-200">
+        <div className="mt-10 border-b border-hairline">
           <div className="flex flex-wrap justify-center gap-x-2 gap-y-3" role="tablist" aria-label="Manufacturing services">
             {services.map((service) => {
               const TabIcon = service.icon;
@@ -192,11 +192,7 @@ export function CapabilityServices() {
                   id={`service-tab-${service.id}`}
                   aria-selected={isActive}
                   aria-controls={`service-panel-${service.id}`}
-                  className={`inline-flex items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold transition sm:px-4 ${
-                    isActive
-                      ? "border-slate-950 text-slate-950"
-                      : "border-transparent text-slate-500 hover:text-slate-800"
-                  }`}
+                  className={`inline-flex items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold transition sm:px-4 ${isActive ? "border-steel text-steel" : "border-transparent text-graphite hover:text-steel-deep" }`}
                 >
                   <TabIcon className="h-4 w-4" strokeWidth={1.8} />
                   <span>{service.tabLabel}</span>
@@ -207,26 +203,26 @@ export function CapabilityServices() {
         </div>
 
         <div
-          className="mt-8 grid gap-8 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm lg:grid-cols-[0.72fr_0.78fr_0.9fr] lg:items-center lg:p-8"
+          className="mt-8 grid gap-8 border border-hairline bg-white p-6 lg:grid-cols-[0.72fr_0.78fr_0.9fr] lg:items-center lg:p-8"
           role="tabpanel"
           id={`service-panel-${active.id}`}
           aria-labelledby={`service-tab-${active.id}`}
         >
           <div>
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-950 text-white">
+            <div className="inline-flex h-11 w-11 items-center justify-center bg-steel text-white">
               <Icon className="h-5 w-5" strokeWidth={1.8} />
             </div>
-            <h3 className="mt-5 text-2xl font-semibold tracking-tight text-slate-950">
+            <h3 className="mt-5 text-2xl font-semibold tracking-tight text-steel">
               {active.title}
             </h3>
-            <p className="mt-4 text-base leading-7 text-slate-600">{active.description}</p>
+            <p className="mt-4 text-base leading-7 text-graphite">{active.description}</p>
 
-            <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-slate-950">
+            <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-steel">
               {active.families.map((family) => (
                 <Link
                   key={family.href}
                   href={family.href}
-                  className="inline-flex items-center gap-1.5 transition hover:text-slate-600"
+                  className="inline-flex items-center gap-1.5 transition hover:text-graphite"
                 >
                   {family.label}
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -237,8 +233,8 @@ export function CapabilityServices() {
 
           <div className="space-y-4">
             {active.bullets.map((bullet) => (
-              <div key={bullet} className="flex items-start gap-3 text-base leading-7 text-slate-700">
-                <span className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-950">
+              <div key={bullet} className="flex items-start gap-3 text-base leading-7 text-graphite">
+                <span className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center bg-bone text-steel">
                   <Check className="h-4 w-4" strokeWidth={2.2} />
                 </span>
                 <span>{bullet}</span>
@@ -246,18 +242,18 @@ export function CapabilityServices() {
             ))}
           </div>
 
-          <div className="overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-50">
+          <div className="overflow-hidden border border-hairline bg-paper">
             <div
-              className={`relative min-h-[260px] sm:min-h-[320px] ${active.imageStageClassName ?? "bg-slate-100"}`}
+              className={`relative min-h-[260px] sm:min-h-[320px] ${active.imageStageClassName ?? "bg-bone"}`}
             >
-              <div className="absolute inset-5 rounded-[1.4rem] border border-white/70 bg-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] sm:inset-6" />
+              <div className="absolute inset-5 border border-white/70 bg-white/55 sm:inset-6" />
               <div className="absolute inset-6 sm:inset-8">
                 <Image
                   src={active.imageSrc}
                   alt={active.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
-                  className={`${active.imageFit === "contain" ? "object-contain" : "object-cover"} ${active.imageAnchor ?? "object-center"} ${active.imageScaleClassName ?? ""} ${active.imageBlendMode === "multiply" ? "mix-blend-multiply" : ""}`}
+                  className={`${active.imageFit === "contain" ? "object-contain" : "object-cover"}     ${active.imageAnchor ?? "object-center"}     ${active.imageScaleClassName ?? ""}     ${active.imageBlendMode === "multiply" ? "mix-blend-multiply" : ""}`}
                 />
               </div>
             </div>

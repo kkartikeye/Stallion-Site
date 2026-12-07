@@ -171,13 +171,11 @@ export function TrustedPartnersRibbon({
               key={`${partner.name}-${index}`}
               // The second copy only exists for the seamless loop.
               aria-hidden={index >= partners.length ? true : undefined}
-              className="flex h-20 w-[168px] shrink-0 items-center justify-center overflow-hidden rounded-[1.3rem] border border-slate-200 bg-white px-3 py-4 shadow-sm sm:h-28 sm:w-[220px] sm:rounded-[1.75rem] sm:px-6 sm:py-6"
+              className="flex h-20 w-[168px] shrink-0 items-center justify-center overflow-hidden border border-hairline bg-white px-3 py-4 sm:h-28 sm:w-[220px] sm:px-6 sm:py-6"
             >
               {partner.logoSrc ? (
                 <div
-                  className={`relative h-12 w-[120px] sm:h-16 sm:w-[170px] ${
-                    partner.logoContainerClassName ?? ""
-                  }`}
+                  className={`relative h-12 w-[120px] sm:h-16 sm:w-[170px] ${partner.logoContainerClassName ?? "" }`}
                 >
                   <Image
                     src={partner.logoSrc}
@@ -190,7 +188,7 @@ export function TrustedPartnersRibbon({
                 </div>
               ) : (
                 // No clean logo file is held for this customer, so show the name.
-                <span className="text-center text-sm font-semibold leading-snug text-slate-800 sm:text-base">
+                <span className="text-center text-sm font-semibold leading-snug text-steel-deep sm:text-base">
                   {partner.name}
                 </span>
               )}

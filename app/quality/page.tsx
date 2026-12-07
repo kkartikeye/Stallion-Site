@@ -95,7 +95,7 @@ export default function QualityPage() {
             />
           </div>
 
-          <div className="space-y-5 text-lg leading-8 text-slate-600">
+          <div className="space-y-5 text-lg leading-8 text-graphite">
             <p>
               At Stallion, quality is part of everyday operating discipline, not a separate check at
               the end of the line. Every component is inspected against the customer&apos;s drawing
@@ -122,15 +122,15 @@ export default function QualityPage() {
             return (
               <div
                 key={item.title}
-                className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+                className="border border-hairline bg-white p-6"
               >
-                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white">
+                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center bg-steel text-white">
                   <Icon className="h-5 w-5" strokeWidth={1.8} />
                 </div>
-                <div className="text-lg font-semibold tracking-tight text-slate-950">
+                <div className="text-lg font-semibold tracking-tight text-steel">
                   {item.title}
                 </div>
-                <p className="mt-3 text-base leading-7 text-slate-600">
+                <p className="mt-3 text-base leading-7 text-graphite">
                   {item.description}
                 </p>
               </div>
@@ -139,8 +139,8 @@ export default function QualityPage() {
         </div>
 
         <div className="container-site mt-12 grid gap-5 lg:grid-cols-[1.08fr_0.72fr] lg:items-stretch">
-          <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
-            <div className="relative min-h-[320px] bg-slate-100 sm:min-h-[420px] lg:h-full lg:min-h-[560px]">
+          <div className="overflow-hidden border border-hairline bg-white">
+            <div className="relative min-h-[320px] bg-bone sm:min-h-[420px] lg:h-full lg:min-h-[560px]">
               <Image
                 src={qualityProcessImage.src}
                 alt={qualityProcessImage.alt}
@@ -148,15 +148,15 @@ export default function QualityPage() {
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 className="object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5 sm:p-6">
-                <div className="inline-flex items-center rounded-full border border-white/15 bg-slate-950/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-100 backdrop-blur-sm">
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                <div className="inline-flex items-center border border-white/15 bg-steel px-4 py-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-bone backdrop-blur-sm">
                   {qualityProcessImage.label}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-hidden border border-hairline bg-white">
             <div className="relative min-h-[340px] bg-white sm:min-h-[440px] lg:min-h-[560px]">
               <Image
                 src={cmmImage.src}
@@ -165,8 +165,8 @@ export default function QualityPage() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-contain p-6 pb-20"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5">
-                <div className="inline-flex items-center rounded-full border border-white/15 bg-slate-950/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-100 backdrop-blur-sm">
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <div className="inline-flex items-center border border-white/15 bg-steel px-4 py-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-bone backdrop-blur-sm">
                   {cmmImage.label}
                 </div>
               </div>
@@ -175,7 +175,7 @@ export default function QualityPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 section-space">
+      <section className="bg-paper section-space">
         <div className="container-site">
           <SectionHeading
             eyebrow="Inspection Flow"
@@ -185,30 +185,30 @@ export default function QualityPage() {
 
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {inspectionStages.map((stage, index) => (
-              <li key={stage.title} className="rounded-3xl border border-slate-200 bg-white p-6">
-                <div className="font-mono text-sm font-semibold text-slate-500">
+              <li key={stage.title} className="border border-hairline bg-white p-6">
+                <div className="font-mono text-sm font-semibold text-graphite">
                   {String(index + 1).padStart(2, "0")}
                 </div>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight text-slate-950">
+                <h3 className="mt-3 text-lg font-semibold tracking-tight text-steel">
                   {stage.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{stage.detail}</p>
+                <p className="mt-2 text-sm leading-6 text-graphite">{stage.detail}</p>
               </li>
             ))}
           </ol>
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
             <div className="min-w-0">
-              <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+              <h2 className="text-2xl font-semibold tracking-tight text-steel">
                 Certifications
               </h2>
               <ul className="mt-5 space-y-3">
                 {certifications.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base font-semibold text-slate-900"
+                    className="flex items-center gap-3 border border-hairline bg-white px-5 py-4 text-base font-semibold text-ink"
                   >
-                    <BadgeCheck className="h-5 w-5 shrink-0 text-emerald-700" strokeWidth={1.9} aria-hidden="true" />
+                    <BadgeCheck className="h-5 w-5 shrink-0 text-gauge" strokeWidth={1.9} aria-hidden="true" />
                     {item}
                   </li>
                 ))}
@@ -216,12 +216,12 @@ export default function QualityPage() {
             </div>
 
             <div className="min-w-0">
-              <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+              <h2 className="text-2xl font-semibold tracking-tight text-steel">
                 Inspection and Measuring Equipment
               </h2>
-              <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <div className="mt-5 overflow-x-auto border border-hairline bg-white">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-slate-100 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">
+                  <thead className="bg-bone text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
                     <tr>
                       <th scope="col" className="px-4 py-3">Instrument</th>
                       <th scope="col" className="px-4 py-3">Make</th>
@@ -230,10 +230,10 @@ export default function QualityPage() {
                       <th scope="col" className="px-4 py-3 text-right">Qty</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 text-slate-700">
+                  <tbody className="divide-y divide-hairline text-graphite">
                     {measuringEquipment.map((row) => (
                       <tr key={row.instrument}>
-                        <th scope="row" className="px-4 py-3 font-medium text-slate-900">{row.instrument}</th>
+                        <th scope="row" className="px-4 py-3 font-medium text-ink">{row.instrument}</th>
                         <td className="px-4 py-3">{row.make}</td>
                         <td className="px-4 py-3 font-mono">{row.range}</td>
                         <td className="px-4 py-3 font-mono">{row.leastCount}</td>

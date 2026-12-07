@@ -171,8 +171,8 @@ export default function CapabilitiesPage() {
           />
 
           <div className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-2">
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm lg:row-span-2">
-              <div className="relative min-h-[320px] bg-slate-100 sm:min-h-[420px] lg:h-full lg:min-h-[560px]">
+            <div className="overflow-hidden border border-hairline bg-white lg:row-span-2">
+              <div className="relative min-h-[320px] bg-bone sm:min-h-[420px] lg:h-full lg:min-h-[560px]">
                 <Image
                   src={processShowcaseImages[0].src}
                   alt={processShowcaseImages[0].alt}
@@ -180,8 +180,8 @@ export default function CapabilitiesPage() {
                   sizes="(max-width: 1024px) 100vw, 55vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5 sm:p-6">
-                  <div className="inline-flex items-center rounded-full border border-white/15 bg-slate-950/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-100 backdrop-blur-sm">
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <div className="inline-flex items-center border border-white/15 bg-steel px-4 py-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-bone backdrop-blur-sm">
                     {processShowcaseImages[0].label}
                   </div>
                 </div>
@@ -192,24 +192,20 @@ export default function CapabilitiesPage() {
               {processShowcaseImages.slice(1).map((image) => (
                 <div
                   key={image.label}
-                  className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm"
+                  className="overflow-hidden border border-hairline bg-white"
                 >
                   <div
-                    className={`relative min-h-[220px] bg-slate-100 sm:min-h-[260px] lg:h-full ${
-                      image.stageClassName ?? ""
-                    }`}
+                    className={`relative min-h-[220px] bg-bone sm:min-h-[260px] lg:h-full ${image.stageClassName ?? "" }`}
                   >
                     <Image
                       src={image.src}
                       alt={image.alt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 45vw"
-                      className={`${image.fit === "contain" ? "object-contain" : "object-cover"} ${
-                        image.imageClassName ?? ""
-                      }`}
+                      className={`${image.fit === "contain" ? "object-contain" : "object-cover"}     ${image.imageClassName ?? "" }`}
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5">
-                      <div className="inline-flex items-center rounded-full border border-white/15 bg-slate-950/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-100 backdrop-blur-sm">
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <div className="inline-flex items-center border border-white/15 bg-steel px-4 py-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-bone backdrop-blur-sm">
                         {image.label}
                       </div>
                     </div>
@@ -223,28 +219,28 @@ export default function CapabilitiesPage() {
 
       <section className="pb-14 sm:pb-16">
         <div className="container-site">
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
+          <h2 className="text-2xl font-semibold tracking-tight text-steel md:text-3xl">
             Process Capability and Main Machines
           </h2>
           <div className="mt-6 space-y-8">
             {processCapabilities.map((group) => (
               <div key={group.group}>
-                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                <div className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
                   {group.group}
                 </div>
-                <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                <div className="mt-3 overflow-x-auto border border-hairline bg-white">
                   <table className="w-full min-w-[720px] text-left text-sm">
-                    <thead className="bg-slate-100 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">
+                    <thead className="bg-bone text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
                       <tr>
                         <th scope="col" className="w-[22%] px-4 py-3">Process</th>
                         <th scope="col" className="w-[43%] px-4 py-3">Capability</th>
                         <th scope="col" className="px-4 py-3">Main machines</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 text-slate-700">
+                    <tbody className="divide-y divide-hairline text-graphite">
                       {group.rows.map((row) => (
                         <tr key={row.process} className="align-top">
-                          <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                          <th scope="row" className="px-4 py-3 font-semibold text-ink">
                             {row.process}
                           </th>
                           <td className="px-4 py-3 leading-6">{row.capability}</td>
@@ -277,19 +273,19 @@ export default function CapabilitiesPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-[1.8rem] border border-slate-200 bg-white p-6 shadow-sm"
+                  className="border border-hairline bg-white p-6"
                 >
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white">
+                  <div className="inline-flex h-12 w-12 items-center justify-center bg-steel text-white">
                     <Icon className="h-5 w-5" strokeWidth={1.8} />
                   </div>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-slate-950">
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-steel">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{item.description}</p>
+                  <p className="mt-3 text-sm leading-6 text-graphite">{item.description}</p>
                   <div className="mt-5 grid gap-2">
                     {item.parts.map((part) => (
-                      <div key={part} className="flex items-start gap-2 text-sm text-slate-700">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                      <div key={part} className="flex items-start gap-2 text-sm text-graphite">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-mist" />
                         <span>{part}</span>
                       </div>
                     ))}
@@ -302,7 +298,7 @@ export default function CapabilitiesPage() {
           <div className="mt-8">
             <Link
               href="/products"
-              className="inline-flex items-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-medium text-slate-900 transition hover:border-slate-900 hover:bg-slate-50"
+              className="inline-flex items-center border border-haze px-5 py-3 text-sm font-medium text-ink transition hover:border-ink hover:bg-paper"
             >
               View Product Families
             </Link>

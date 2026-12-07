@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BusFront, Factory, TrainFront, Truck } from "lucide-react";
+import { ArrowRight, Factory, Shield, TrainFront, Truck } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { ProductFinder, type FinderProduct } from "@/components/product-finder";
 import { SectionHeading } from "@/components/section-heading";
@@ -10,34 +10,34 @@ import { getProductSlug, productFamilies } from "@/lib/product-families";
 export const metadata = createPageMetadata({
   title: "Product Families",
   description:
-    "Browse Stallion Auto Parts product families across steering systems, lever assemblies, driveline parts, clutch-side components, engine pulleys, related hardware, and CNC-machined products.",
+    "Stallion Auto Parts product families: steering systems, levers and pedals, driveline parts, clutch housings, pulleys and hardware, CNC-machined components, defence components and railway coach components.",
   path: "/products",
   image: "/images/Steering-Column-Assemblies..jpg",
 });
 
 const applicationAreas = [
   {
-    title: "Truck Programs",
+    title: "Commercial Vehicles",
     description:
-      "Component support across steering, clutch, lever, hub, and drivetrain-related heavy-duty vehicle parts.",
+      "Steering, clutch, lever, pedal, hub and driveline parts for truck and bus OEMs and their Tier-1 suppliers.",
     icon: Truck,
   },
   {
-    title: "Bus Programs",
+    title: "Railways",
     description:
-      "Assemblies and fabricated parts suited to bus steering, pedal, hinge, and control-side applications.",
-    icon: BusFront,
-  },
-  {
-    title: "Rail-Linked Engineering",
-    description:
-      "Manufacturing support for broader transport and engineering programs where drawing-led production is critical.",
+      "Fabricated frames and sheet-metal enclosures for coach factories, cut, formed and welded in Plant 2.",
     icon: TrainFront,
   },
   {
-    title: "OEM And Industrial Supply",
+    title: "Defence",
     description:
-      "Repeat manufacturing support for customers who need dependable quality, production discipline, and commercial continuity.",
+      "Machined components for Indian Ordnance Factories and Hindustan Aeronautics Ltd., made in Plant 1.",
+    icon: Shield,
+  },
+  {
+    title: "Industrial",
+    description:
+      "Valve bodies, flanges, shafts and turned parts made to the customer's drawing for industrial buyers.",
     icon: Factory,
   },
 ];
@@ -52,7 +52,7 @@ const pageSignals = [
     label: "Representative products",
   },
   {
-    value: "Machining + Fabrication + Finishing",
+    value: "Machining, Fabrication, Assembly",
     label: "Production model",
   },
 ];
@@ -73,7 +73,7 @@ export default function ProductsPage() {
       <PageHero
         title="Products"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}
-        description="Representative product families across steering systems, lever assemblies, crown wheels, clutch-side parts, engine pulleys, related hardware, and CNC-machined components for OEM and engineering programs."
+        description="Machined components, sheet-metal parts and assemblies for commercial-vehicle, railway, defence and industrial customers, all made to customer drawings."
         imageSrc="/images/Steering-Column-Assemblies..jpg"
         imageAlt="Representative steering column assemblies manufactured by Stallion Auto Parts"
         imageLegend="Representative Product Range"
@@ -84,21 +84,20 @@ export default function ProductsPage() {
           <div>
             <SectionHeading
               eyebrow="Product Overview"
-              title="Machined, fabricated, and assembled components for truck, bus, and engineering programs."
+              title="Products by Family"
               description="Products are grouped into families by vehicle system and manufacturing route, from steering and lever assemblies to driveline parts and build-to-print CNC components."
             />
           </div>
 
-          <div className="space-y-5 text-lg leading-8 text-slate-600">
+          <div className="space-y-5 text-lg leading-8 text-graphite">
             <p>
-              Stallion’s representative range spans steering-side assemblies, lever systems,
-              drivetrain components, clutch-side parts, engine pulleys and related hardware, and broader CNC
-              machined items produced for automotive and engineering use.
+              The range covers steering assemblies, lever and pedal systems, driveline parts,
+              clutch housings, engine pulleys and hardware, CNC-machined parts, defence components
+              and railway coach components.
             </p>
             <p>
-              The range also covers valve bodies, machined flanges, shafts, precision turned
-              parts, track rollers, spring hanger brackets, and other parts made to customer
-              drawings.
+              All parts are made to customer drawings, in carbon, alloy and stainless steel, SG
+              iron and cast steel.
             </p>
             <p>
               The products shown are representative. If your part isn’t listed, send the drawing
@@ -114,15 +113,15 @@ export default function ProductsPage() {
             return (
               <div
                 key={item.title}
-                className="rounded-[1.6rem] border border-slate-200 bg-white p-6 shadow-sm"
+                className="border border-hairline bg-white p-6"
               >
-                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white">
+                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center bg-steel text-white">
                   <Icon className="h-5 w-5" strokeWidth={1.8} />
                 </div>
-                <div className="text-lg font-semibold tracking-tight text-slate-950">
+                <div className="text-lg font-semibold tracking-tight text-steel">
                   {item.title}
                 </div>
-                <p className="mt-3 text-base leading-7 text-slate-600">
+                <p className="mt-3 text-base leading-7 text-graphite">
                   {item.description}
                 </p>
               </div>
@@ -134,12 +133,12 @@ export default function ProductsPage() {
           {pageSignals.map((item) => (
             <div
               key={item.label}
-              className="rounded-[1.4rem] border border-slate-200 bg-slate-50 px-5 py-5"
+              className="border border-hairline bg-paper px-5 py-5"
             >
-              <div className="text-2xl font-semibold tracking-tight text-slate-950">
+              <div className="text-2xl font-semibold tracking-tight text-steel">
                 {item.value}
               </div>
-              <div className="mt-2 text-sm font-medium uppercase tracking-[0.16em] text-slate-500">
+              <div className="mt-2 text-sm font-medium font-mono uppercase tracking-[0.08em] text-graphite">
                 {item.label}
               </div>
             </div>
@@ -147,7 +146,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 section-space">
+      <section className="bg-paper section-space">
         <div className="container-site">
           <div className="mb-12">
             <ProductFinder products={finderProducts} />
@@ -163,9 +162,9 @@ export default function ProductsPage() {
             {productFamilies.map((family) => (
               <div
                 key={family.slug}
-                className="group card-lift overflow-hidden rounded-[1.9rem] border border-slate-200 bg-white shadow-sm"
+                className="group card-lift overflow-hidden border border-hairline bg-white"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                <div className="relative aspect-[16/10] overflow-hidden bg-bone">
                   <Image
                     src={family.heroImageSrc}
                     alt={family.title}
@@ -173,8 +172,8 @@ export default function ProductsPage() {
                     sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     className="card-zoom-image object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5">
-                    <div className="inline-flex items-center rounded-full border border-white/15 bg-slate-950/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-100 backdrop-blur-sm">
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <div className="inline-flex items-center border border-white/15 bg-steel px-4 py-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-bone backdrop-blur-sm">
                       {family.heroLegend}
                     </div>
                   </div>
@@ -183,16 +182,16 @@ export default function ProductsPage() {
                 <div className="p-6">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
-                      <p className="text-sm font-medium uppercase tracking-[0.18em] text-slate-500">
+                      <p className="text-sm font-medium font-mono uppercase tracking-[0.08em] text-graphite">
                         {family.eyebrow}
                       </p>
-                      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
+                      <h2 className="mt-3 text-2xl font-semibold tracking-tight text-steel">
                         {family.overviewTitle}
                       </h2>
                     </div>
                   </div>
 
-                  <p className="mt-4 text-base leading-7 text-slate-600">
+                  <p className="mt-4 text-base leading-7 text-graphite">
                     {family.overviewDescription}
                   </p>
 
@@ -200,12 +199,12 @@ export default function ProductsPage() {
                     {family.highlights.slice(0, 2).map((item) => (
                       <div
                         key={item.label}
-                        className="rounded-[1.2rem] border border-slate-200 bg-slate-50 px-4 py-3"
+                        className="border border-hairline bg-paper px-4 py-3"
                       >
-                        <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
+                        <div className="text-[10px] font-medium font-mono uppercase tracking-[0.08em] text-graphite">
                           {item.label}
                         </div>
-                        <div className="mt-1 text-sm font-medium leading-6 text-slate-900">
+                        <div className="mt-1 text-sm font-medium leading-6 text-ink">
                           {item.value}
                         </div>
                       </div>
@@ -216,20 +215,20 @@ export default function ProductsPage() {
                     {family.representativeParts.slice(0, 3).map((item) => (
                       <div
                         key={item}
-                        className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700"
+                        className="border border-hairline bg-paper px-3 py-1.5 text-xs font-medium text-graphite"
                       >
                         {item}
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="text-sm text-slate-500">
+                  <div className="mt-6 flex flex-col gap-4 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="text-sm text-graphite">
                       {family.details.length} representative products
                     </div>
                     <Link
                       href={`/products/${family.slug}`}
-                      className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition sm:w-auto"
+                      className="btn-press inline-flex w-full items-center justify-center gap-2 bg-steel px-5 py-3 text-sm font-semibold text-white transition sm:w-auto"
                     >
                       View Product Family
                       <ArrowRight className="arrow-nudge h-4 w-4" />
