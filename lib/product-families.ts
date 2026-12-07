@@ -700,6 +700,227 @@ export const productFamilies: ProductFamily[] = [
       },
     ],
   },
+  {
+    slug: "defence-components",
+    eyebrow: "Defence Components",
+    title: "Machined components for Indian Ordnance Factories and defence production units",
+    overviewTitle: "Defence components made to ordnance factory drawings.",
+    heroDescription:
+      "Machined parts for small arms, ammunition and their assemblies, supplied to Ordnance Factory Kanpur, Small Arms Factory Kanpur and Gun Carriage Factory Jabalpur.",
+    overviewDescription:
+      "Turned and machined parts made in Plant 1 to the drawings and inspection requirements of defence production units.",
+    body: [
+      "We machine components for Indian Ordnance Factories and Hindustan Aeronautics Ltd. in Plant 1, on the same CNC lathes, VTLs and machining centres that serve our vehicle customers.",
+      "Every part is made to the customer's drawing and inspected against it, with critical dimensions measured on our CNC CMM.",
+    ],
+    heroImageSrc: "/images/machine-shop.png",
+    heroLegend: "Plant 1 Machine Shop",
+    gallery: [],
+    highlights: [
+      { label: "Customers", value: "Indian Ordnance Factories, Hindustan Aeronautics Ltd." },
+      { label: "Plant", value: "Plant 1, machining" },
+      { label: "Inspection", value: "Gauges at each operation; CNC CMM" },
+      { label: "Made to", value: "Customer drawing" },
+    ],
+    representativeParts: [
+      "Link Arm and Pivot Pin",
+      "51 mm Mortar Bomb Body",
+      "Shell Body Carrying Handle",
+      "Flash Hider",
+      "Support Barrel Housings",
+      "Piston, Stud and Collar",
+      "Piston Rod Knob",
+      "Regulator and Pistol Lever",
+    ],
+    details: [
+      {
+        name: "Link Arm and Pivot Pin",
+        description:
+          "Link arm and matching pivot pin, made to the customer's drawing.",
+        specs: [
+          { label: "Plant", value: "Plant 1" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "51 mm Mortar Bomb Body",
+        description:
+          "Machined body for 51 mm mortar bombs, made to the customer's drawing.",
+        specs: [
+          { label: "Plant", value: "Plant 1" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Shell Body Carrying Handle",
+        description:
+          "Carrying handle for shell bodies, made to the customer's drawing.",
+        specs: [
+          { label: "Plant", value: "Plant 1" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Flash Hider",
+        description:
+          "Flash hider for small arms, made to the customer's drawing.",
+        specs: [
+          { label: "Plant", value: "Plant 1" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Support Barrel Housings",
+        description:
+          "Support and barrel housings, made to the customer's drawing.",
+        specs: [
+          { label: "Plant", value: "Plant 1" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Piston, Stud and Collar",
+        description:
+          "Piston, stud and collar parts for the customer's assembly.",
+        specs: [
+          { label: "Plant", value: "Plant 1" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Piston Rod Knob",
+        description:
+          "Knob for a piston rod assembly.",
+        specs: [
+          { label: "Plant", value: "Plant 1" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Regulator and Pistol Lever",
+        description:
+          "Regulator and pistol lever parts, made to the customer's drawing.",
+        specs: [
+          { label: "Plant", value: "Plant 1" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "railway-coach-components",
+    eyebrow: "Railway Coach Components",
+    title: "Fabricated frames and sheet-metal parts for railway coach factories",
+    overviewTitle: "Railway coach components cut, formed and welded in Plant 2.",
+    heroDescription:
+      "Partition, ceiling, grille, luggage-rack and mesh-guard frames and sheet-metal enclosures for Modern Coach Factory Raebareli and Rail Coach Factory Kapurthala.",
+    overviewDescription:
+      "Sheet-metal and welded parts for coach interiors, made in Plant 2 from sheet and tube to the coach factory's drawing.",
+    body: [
+      "Plant 2 cuts sheet on a 6 kW fibre laser and plasma, bends on a 160 t, 3 m press brake and a 5-axis CNC tube bender, and welds on ESAB MIG and TIG sets.",
+      "Welded frames are built on fixtures made in our tool room, so repeat batches match the first-off part.",
+    ],
+    heroImageSrc: "/images/stallion-entrance.png",
+    heroLegend: "Stallion Auto Parts, Lucknow",
+    gallery: [],
+    highlights: [
+      { label: "Customers", value: "Modern Coach Factory Raebareli, Rail Coach Factory Kapurthala" },
+      { label: "Process", value: "Laser and plasma cutting, bending, MIG welding, Plant 2" },
+      { label: "Made to", value: "Customer drawing" },
+    ],
+    representativeParts: [
+      "Top Partition Frame",
+      "PAPIS Box",
+      "Ceiling Frame",
+      "Ceiling Support",
+      "Grille Frame",
+      "Luggage Rack Frame",
+      "Door Cut Out",
+      "Mesh Guard Frame",
+    ],
+    details: [
+      {
+        name: "Top Partition Frame",
+        description:
+          "Welded partition frame for railway coach interiors.",
+        specs: [
+          { label: "Process", value: "Cutting, bending and MIG welding" },
+          { label: "Plant", value: "Plant 2" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "PAPIS Box",
+        description:
+          "Sheet-metal enclosure for the coach's Public Address and Passenger Information System (PAPIS).",
+        specs: [
+          { label: "Process", value: "Laser cutting, bending and welding" },
+          { label: "Plant", value: "Plant 2" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Ceiling Frame",
+        description:
+          "Welded ceiling frame for railway coaches.",
+        specs: [
+          { label: "Process", value: "Cutting, bending and MIG welding" },
+          { label: "Plant", value: "Plant 2" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Ceiling Support",
+        description:
+          "Sheet-metal ceiling support for railway coaches.",
+        specs: [
+          { label: "Process", value: "Cutting, bending and welding" },
+          { label: "Plant", value: "Plant 2" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Grille Frame",
+        description:
+          "Welded grille frame for railway coaches.",
+        specs: [
+          { label: "Process", value: "Cutting, bending and MIG welding" },
+          { label: "Plant", value: "Plant 2" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Luggage Rack Frame",
+        description:
+          "Welded frame for coach luggage racks.",
+        specs: [
+          { label: "Process", value: "Cutting, bending and MIG welding" },
+          { label: "Plant", value: "Plant 2" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Door Cut Out",
+        description:
+          "Sheet-metal door cut-out part for railway coaches.",
+        specs: [
+          { label: "Process", value: "Laser cutting and bending" },
+          { label: "Plant", value: "Plant 2" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+      {
+        name: "Mesh Guard Frame",
+        description:
+          "Welded frame that holds a protective mesh guard.",
+        specs: [
+          { label: "Process", value: "Cutting, bending and MIG welding" },
+          { label: "Plant", value: "Plant 2" },
+          { label: "Made to", value: "Customer drawing" },
+        ],
+      },
+    ],
+  },
 ];
 
 export function getProductFamily(slug: string) {
