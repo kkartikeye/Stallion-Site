@@ -44,12 +44,12 @@ const applicationAreas = [
 
 const pageSignals = [
   {
-    value: "6",
+    value: String(productFamilies.length),
     label: "Product families",
   },
   {
-    value: "Shafts, Flanges, Rollers",
-    label: "Added product breadth",
+    value: String(productFamilies.reduce((total, family) => total + family.details.length, 0)),
+    label: "Representative products",
   },
   {
     value: "Machining + Fabrication + Finishing",
@@ -84,8 +84,8 @@ export default function ProductsPage() {
           <div>
             <SectionHeading
               eyebrow="Product Overview"
-              title="A product structure built around real manufacturing families rather than one long catalog list."
-              description="Each family groups related parts and manufacturing routes together, so buyers can understand the product breadth without having to scan one long undifferentiated page."
+              title="Machined, fabricated, and assembled components for truck, bus, and engineering programs."
+              description="Products are grouped into families by vehicle system and manufacturing route, from steering and lever assemblies to driveline parts and build-to-print CNC components."
             />
           </div>
 
@@ -96,14 +96,13 @@ export default function ProductsPage() {
               machined items produced for automotive and engineering use.
             </p>
             <p>
-              The range now reflects a wider part mix that includes valve bodies, machined
-              flanges, shafts, precision turned parts, track rollers, spring hanger brackets, and
-              other component types already present in Stallion’s manufacturing profile.
+              The range also covers valve bodies, machined flanges, shafts, precision turned
+              parts, track rollers, spring hanger brackets, and other parts made to customer
+              drawings.
             </p>
             <p>
-              Each family page groups representative products, application context, and useful
-              technical details in a more readable format, while keeping the overview page clean
-              and easier to scan.
+              The products shown are representative. If your part isn’t listed, send the drawing
+              and the team will review manufacturing fit.
             </p>
           </div>
         </div>
@@ -156,8 +155,8 @@ export default function ProductsPage() {
 
           <SectionHeading
             eyebrow="Product Families"
-            title="Choose a product family to see the detailed products, specs, and representative images."
-            description="This structure keeps the overview page cleaner and gives each family enough room for visual context and product-level information."
+            title="Browse by product family."
+            description="Each family page lists representative products with key specifications, materials, and applications."
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
@@ -190,14 +189,6 @@ export default function ProductsPage() {
                       <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
                         {family.overviewTitle}
                       </h2>
-                    </div>
-                    <div className="w-fit rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-left sm:text-right">
-                      <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
-                        Detail Page
-                      </div>
-                      <div className="mt-1 text-sm font-semibold text-slate-950">
-                        Available
-                      </div>
                     </div>
                   </div>
 

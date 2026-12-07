@@ -43,7 +43,7 @@ export const productFamilies: ProductFamily[] = [
       "This family covers steering-side assemblies and machined parts used in truck and bus applications, including column assemblies, steering arms, turning tubes, and related program-specific components.",
     body: [
       "The steering range is centered on mechanical steering-side parts made for heavy-duty use, with representative products spanning column assemblies, steering arms, turning tubes, and spindle-related components.",
-      "It is the kind of family where buyers usually care about fit, durability, finish quality, and repeat production support rather than one-off catalog ordering. That makes a grouped family view more useful than isolated product listings.",
+      "Parts are produced to customer drawings with attention to fit, durability, and finish quality, and supported for repeat production across program volumes.",
     ],
     heroImageSrc: "/images/Steering-Column-Assemblies..jpg",
     heroLegend: "Steering Column Assemblies",
@@ -156,8 +156,8 @@ export const productFamilies: ProductFamily[] = [
     overviewDescription:
       "This family reflects Stallion’s legacy range of gear-shifting levers, clutch levers, yokes, and pedal-side components used in truck, bus, and other automotive applications.",
     body: [
-      "The lever family is useful to read as one group because the products support related vehicle-side functions such as shifting, clutch linkage, and pedal movement.",
-      "For buyers, the value is not just the individual lever but the ability to support repeated production across linked control-side parts with the right material, finish, and assembly fit.",
+      "Shift levers, clutch yokes, and pedal levers for heavy-duty vehicles, covering the linked control functions of gear shifting, clutch actuation, and pedal movement.",
+      "Linked control-side parts can be supplied together, with consistent material, finish, and assembly fit across repeat batches.",
     ],
     heroImageSrc: "/images/Black-Gear-Shift-Lever..jpg",
     heroLegend: "Lever Systems",
@@ -257,8 +257,8 @@ export const productFamilies: ProductFamily[] = [
     overviewDescription:
       "This family groups together crown-wheel and gear-side parts that call for controlled machining, grinding, hardening, finishing attention, and repeat manufacturing support.",
     body: [
-      "The crown-wheel and gear-side range is naturally more technical than some of the assembly-led product families, so the emphasis here is on material, finish, and machining fit.",
-      "For sourcing teams, it is often more useful to view this as a driveline-family capability rather than a set of isolated items, especially when requirements evolve from blanks to machined or finished parts.",
+      "Crown wheels, gear blanks, ground shafts, and spline-rolled parts machined with close control over material, finish, and dimensional accuracy.",
+      "Supply can start from turned blanks and progress to machined, hardened, or finished parts as program requirements develop.",
     ],
     heroImageSrc: "/images/gear-blanks.png",
     heroLegend: "Gear Blanks",
@@ -364,8 +364,8 @@ export const productFamilies: ProductFamily[] = [
     overviewDescription:
       "This product family covers clutch housings and associated actuation parts used in truck, bus, and heavy-duty mechanical systems.",
     body: [
-      "The clutch-side range brings together housing components and actuation parts that often sit within the same sourcing conversation for truck and heavy-duty vehicle programs.",
-      "Grouping them this way makes it easier to present the application fit, material choices, and manufacturing style without overloading the main products page with one long component stack.",
+      "Clutch housings, release yokes, and related actuation parts for truck and heavy-duty vehicle programs, supplied in powder-coated or polished finishes.",
+      "Housings and actuation parts can be sourced together from one supplier, simplifying coordination for clutch-side assemblies.",
     ],
     heroImageSrc: "/images/engine-clutch-housing.png",
     heroLegend: "Clutch Housing Components",
@@ -450,8 +450,8 @@ export const productFamilies: ProductFamily[] = [
     overviewDescription:
       "This family highlights cast-iron diesel engine pulleys together with wheel hubs, brake drums, hinges, and other related hardware used across heavy-duty vehicle and engineering applications.",
     body: [
-      "This family works best as a grouped engine-pulley and hardware page because the parts are functionally different but still sit within the same broader sourcing context for commercial vehicle programs.",
-      "It also helps to lead with the pulley range visually, while still showing the adjacent hubs, drums, hinges, rollers, and brackets that buyers often source alongside it.",
+      "Cast-iron diesel engine pulleys alongside wheel hubs, brake drums, door hinges, track rollers, and spring hanger brackets for commercial vehicle programs.",
+      "Cast, machined, and fabricated parts are produced to drawing, with finishing to suit the application.",
     ],
     heroImageSrc: "/images/Cast-Iron-Diesel-Engine-Pulley..jpg",
     heroLegend: "Engine Pulleys",
@@ -574,8 +574,8 @@ export const productFamilies: ProductFamily[] = [
     overviewDescription:
       "This family focuses on CNC-machined and turned parts where material, finish, size range, tolerance expectations, and customer-specific machining requirements drive the manufacturing conversation.",
     body: [
-      "The CNC page works best as its own family because the products are less about one common vehicle-side function and more about a manufacturing route: machining, turning, and customer-driven specification control.",
-      "That makes it a good place to show both representative machined parts and the broader production model behind them.",
+      "Build-to-print CNC machined and turned parts, including flanges, valve bodies, shafts, and pins, made to customer drawings and specifications.",
+      "In-house CNC turning and machining centres support both development quantities and repeat production batches.",
     ],
     heroImageSrc: "/images/agni-gut.png",
     heroLegend: "CNC Production",

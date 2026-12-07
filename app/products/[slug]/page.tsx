@@ -308,7 +308,7 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
                 Products within {family.eyebrow}
               </h2>
             </div>
-            <div className="text-sm text-slate-500">{productsWithImages.length} product cards</div>
+            <div className="text-sm text-slate-500">{family.details.length} products</div>
           </div>
 
           <div className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -415,17 +415,19 @@ export default async function ProductFamilyPage({ params }: ProductFamilyPagePro
                 Also supported within {family.eyebrow}
               </h3>
               <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
-                These parts are part of the family range, but we are only showing products here
-                where a dedicated reference image is available.
+                These parts are also manufactured within this family. Open one for its key
+                specifications, or send your drawing for a quote.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 {productsWithoutImages.map((item) => (
-                  <div
+                  <Link
                     key={`${family.slug}-${item.name}`}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700"
+                    href={`/products/${family.slug}/${getProductSlug(item.name)}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-950"
                   >
                     {item.name}
-                  </div>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 ))}
               </div>
             </div>

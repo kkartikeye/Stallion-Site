@@ -150,7 +150,7 @@ export default function CapabilitiesPage() {
           <SectionHeading
             eyebrow="Applications"
             title="Representative application areas."
-            description="A quick view of where the current capability is most relevant across the existing product range."
+            description="Where Stallion's manufacturing capability is most often applied across vehicle and engineering programs."
           />
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">

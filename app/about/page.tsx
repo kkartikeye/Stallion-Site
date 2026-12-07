@@ -112,8 +112,8 @@ export default function AboutPage() {
               An engineering-led manufacturing business built for consistency, responsiveness, and long-term supply support.
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
-              The overview below brings together Stallion&apos;s operating scale, manufacturing
-              profile, and quality-led orientation at a glance.
+              Stallion combines in-house machining, fabrication, and assembly with the quality
+              discipline that long-term OEM programs require.
             </p>
 
             <div className="mt-8 flex justify-start">
