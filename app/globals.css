@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-/* Brand kit (16 Nov 2026): Steel Blue is the brand, Gauge Green means
-   measured, everything else is ink on white. Square corners, no shadows. */
+/* Stallion Auto Parts brand kit (16 Nov 2026).
+   A well-kept inspection record: white space, one measured number per block,
+   a dimension line as the only ornament, Steel Blue as the brand colour.
+   Gauge Green only for measured or passed. Square corners, no shadows. */
 @theme {
   --font-sans: var(--font-plex-sans), Arial, ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), Consolas, ui-monospace, monospace;
@@ -12,10 +14,7 @@
   --color-graphite: #4a5158;
   --color-gauge: #0b6b4f;
   --color-paper: #f6f4ef;
-  --color-bone: #efece5;
   --color-hairline: #d9d4c8;
-  --color-haze: #d3dce5;
-  --color-mist: #afc0d1;
 
   --radius-xs: 0;
   --radius-sm: 0;
@@ -24,23 +23,18 @@
   --radius-xl: 0;
   --radius-2xl: 0;
   --radius-3xl: 0;
-  --radius-4xl: 0;
+}
 
-  --shadow-2xs: none;
-  --shadow-xs: none;
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-  --shadow-xl: none;
-  --shadow-2xl: none;
-
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+html {
+  scroll-padding-top: 88px;
 }
 
 body {
   font-family: var(--font-sans);
   background: #ffffff;
-  color: #111417;
+  color: var(--color-ink);
+  font-size: 17px;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -53,13 +47,12 @@ select {
 }
 
 ::selection {
-  background: #2b4c6f;
+  background: var(--color-steel);
   color: #ffffff;
 }
 
-/* Visible, consistent keyboard focus everywhere */
 :focus-visible {
-  outline: 2px solid #2b4c6f;
+  outline: 2px solid var(--color-steel);
   outline-offset: 2px;
 }
 
@@ -73,199 +66,102 @@ p {
   text-wrap: pretty;
 }
 
+@layer components {
 .container-site {
-  @apply mx-auto max-w-7xl px-4 sm:px-6;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
 }
 
-.section-space {
-  @apply py-14 sm:py-18 md:py-20;
+@media (min-width: 640px) {
+  .container-site {
+    padding-inline: 2rem;
+  }
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* Mono label: the only all-caps text the kit allows. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-graphite);
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.title-xl {
+  font-size: clamp(2.25rem, 5.2vw, 3.75rem);
+  line-height: 1.08;
+  font-weight: 400;
+  color: var(--color-steel);
+  letter-spacing: -0.01em;
 }
 
-/* --- Micro-interactions ------------------------------------------------ */
+.title-lg {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--color-steel);
+}
 
-/* Card lift used across product/capability grids */
-.card-lift {
+.big-number {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1;
+  color: var(--color-steel);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.big-number-md {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
   transition:
-    transform 0.35s var(--ease-out-soft),
-    box-shadow 0.35s var(--ease-out-soft),
-    border-color 0.35s var(--ease-out-soft);
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
 
-.card-lift:hover {
-  border-color: #2b4c6f;
+.btn-primary {
+  background: var(--color-steel);
+  color: #ffffff;
+  border: 1px solid var(--color-steel);
 }
 
-/* Image zoom inside cards (pair with `group` on the card) */
-.card-zoom-image {
-  transition: transform 0.6s var(--ease-out-soft);
+.btn-primary:hover {
+  background: var(--color-steel-deep);
 }
 
-.group:hover .card-zoom-image {
-  transform: scale(1.045);
+.btn-secondary {
+  background: #ffffff;
+  color: var(--color-steel);
+  border: 1px solid var(--color-steel);
 }
 
-/* Arrow nudge on link/button hover (pair with `group`) */
-.arrow-nudge {
-  transition: transform 0.25s var(--ease-out-soft);
+.btn-secondary:hover {
+  background: var(--color-paper);
 }
 
-.group:hover .arrow-nudge,
-a:hover > .arrow-nudge,
-button:hover > .arrow-nudge {
-  transform: translateX(3px);
+.text-link {
+  color: var(--color-steel);
+  font-weight: 500;
+  transition: color 0.15s;
 }
 
-/* Animated underline for inline links */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.3s var(--ease-out-soft);
+.text-link:hover {
+  color: var(--color-steel-deep);
 }
-
-.link-underline:hover {
-  background-size: 100% 1px;
-}
-
-/* Button press feedback */
-.btn-press {
-  transition:
-    transform 0.2s var(--ease-out-soft),
-    background-color 0.2s var(--ease-out-soft),
-    border-color 0.2s var(--ease-out-soft),
-    box-shadow 0.2s var(--ease-out-soft);
-}
-
-.btn-press:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* --- Hero animations ---------------------------------------------------- */
-
-@keyframes hero-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, 10px, 0);
-  }
-}
-
-@keyframes hero-glow {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.9;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes hero-image-pan {
-  0%,
-  100% {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: scale(1.06) translate3d(-1.2%, -1%, 0);
-  }
-}
-
-.hero-fade-up {
-  animation: hero-fade-up 0.75s ease-out both;
-}
-
-.hero-fade-up-delay-1 {
-  animation-delay: 0.08s;
-}
-
-.hero-fade-up-delay-2 {
-  animation-delay: 0.16s;
-}
-
-.hero-fade-up-delay-3 {
-  animation-delay: 0.24s;
-}
-
-.hero-fade-up-delay-4 {
-  animation-delay: 0.32s;
-}
-
-.hero-float {
-  animation: hero-float 8s ease-in-out infinite;
-}
-
-.hero-glow {
-  animation: hero-glow 7s ease-in-out infinite;
-}
-
-.hero-image-pan {
-  animation: hero-image-pan 16s ease-in-out infinite;
-}
-
-/* Success panel entrance */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.rise-in {
-  animation: rise-in 0.45s var(--ease-out-soft) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-fade-up,
-  .hero-fade-up-delay-1,
-  .hero-fade-up-delay-2,
-  .hero-fade-up-delay-3,
-  .hero-fade-up-delay-4,
-  .hero-float,
-  .hero-glow,
-  .hero-image-pan,
-  .rise-in {
-    animation: none !important;
-  }
-
-  .card-lift,
-  .card-zoom-image,
-  .arrow-nudge,
-  .link-underline,
-  .btn-press {
-    transition: none !important;
-  }
 }

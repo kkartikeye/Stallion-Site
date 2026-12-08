@@ -15,7 +15,7 @@ import {
   submitContactForm,
   type ContactFormState,
 } from "@/app/contact/actions";
-import { productFamilies } from "@/lib/product-families";
+import { productFamilies } from "@/lib/catalogue";
 import { siteConfig } from "@/lib/site";
 import {
   type ContactField,
@@ -52,13 +52,13 @@ type ContactFormProps = {
 };
 
 const fieldBaseClass =
-  "w-full border px-4 py-3 text-ink outline-none transition focus:border-ink";
+  "w-full border px-4 py-3 text-ink outline-none transition focus:border-steel";
 
 function fieldClass(hasError: boolean) {
   return `${fieldBaseClass} ${
     hasError
-      ? "border-rose-400 bg-rose-50/40 focus:border-rose-500"
-      : "border-haze"
+      ? "border-red-700 bg-white focus:border-red-700"
+      : "border-hairline"
   }`;
 }
 
@@ -68,7 +68,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   }
 
   return (
-    <p id={id} role="alert" className="mt-2 flex items-start gap-1.5 text-sm text-rose-600">
+    <p id={id} role="alert" className="mt-2 flex items-start gap-1.5 text-sm text-red-700">
       <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
       {message}
     </p>
@@ -82,7 +82,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="btn-press inline-flex w-full items-center justify-center gap-2 bg-steel px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-steel-deep disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+      className="inline-flex w-full items-center justify-center gap-2 bg-steel px-5 py-3 text-sm font-medium text-white transition hover:bg-steel-deep disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
     >
       {pending ? (
         <>
@@ -104,53 +104,53 @@ function SuccessPanel({
   reference: string;
 }) {
   return (
-    <div className="rise-in mt-6 border border-emerald-200 bg-emerald-50/60 p-6 sm:p-8">
+    <div className="border border-gauge bg-white p-6 sm:p-8">
       <div className="flex items-start gap-4">
-        <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-emerald-600 text-white">
+        <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-gauge text-white">
           <CheckCircle2 className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-emerald-950">
+          <h3 className="text-lg font-medium text-ink">
             Inquiry received
           </h3>
-          <p className="mt-1 text-sm leading-6 text-emerald-900/80">{message}</p>
-          <p className="mt-2 text-xs font-medium font-mono uppercase tracking-[0.08em] text-gauge">
+          <p className="mt-1 text-sm leading-6 text-graphite">{message}</p>
+          <p className="mt-2 text-xs font-mono uppercase tracking-[0.04em] text-gauge">
             Reference: {reference}
           </p>
         </div>
       </div>
 
-      <div className="mt-6 border-t border-emerald-200/70 pt-5">
-        <div className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-emerald-800">
+      <div className="mt-6 border-t border-hairline pt-5">
+        <div className="text-xs font-mono uppercase tracking-[0.04em] text-gauge">
           What happens next
         </div>
-        <ol className="mt-3 space-y-2 text-sm leading-6 text-emerald-950/80">
+        <ol className="mt-3 space-y-2 text-sm leading-6 text-graphite">
           <li>1. The team reviews your requirement and capability fit.</li>
-          <li>2. You hear back — typically within 1 business day.</li>
+          <li>2. You hear back — within 1 working day.</li>
           <li>3. The conversation moves to quoting or feasibility.</li>
         </ol>
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={`tel:${siteConfig.phoneHref}`}
-            className="btn-press inline-flex items-center justify-center gap-2 bg-gauge px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+            className="inline-flex items-center justify-center gap-2 bg-steel px-4 py-2.5 text-sm font-medium text-white transition hover:bg-steel-deep"
           >
             <PhoneCall className="h-4 w-4" />
             Call for urgent requirements
           </a>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="btn-press inline-flex items-center justify-center gap-2 border border-emerald-300 bg-white px-4 py-2.5 text-sm font-medium text-emerald-900 transition hover:bg-emerald-50"
+            className="inline-flex items-center justify-center gap-2 border border-hairline bg-white px-4 py-2.5 text-sm font-medium text-steel transition hover:bg-paper"
           >
             <Mail className="h-4 w-4" />
             Email a drawing
           </a>
           <Link
             href="/products"
-            className="group inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-emerald-900 transition hover:bg-emerald-100/60"
+            className="group inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-steel transition hover:bg-paper"
           >
             Browse product families
-            <ArrowRight className="arrow-nudge h-4 w-4" />
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -203,13 +203,13 @@ export function ContactForm({ defaultValues }: ContactFormProps) {
     };
 
   return (
-    <form action={formAction} className="mt-6 space-y-4" noValidate>
+    <form action={formAction} className="space-y-4" noValidate>
       <p className="text-xs text-graphite">Fields marked with * are required.</p>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-2 block text-sm font-medium text-graphite">
-            Your Name <span aria-hidden="true" className="text-rose-500">*</span>
+            Your Name <span aria-hidden="true" className="text-red-700">*</span>
           </span>
           <input
             name="name"
@@ -226,7 +226,7 @@ export function ContactForm({ defaultValues }: ContactFormProps) {
 
         <label className="block">
           <span className="mb-2 block text-sm font-medium text-graphite">
-            Company Name <span aria-hidden="true" className="text-rose-500">*</span>
+            Company Name <span aria-hidden="true" className="text-red-700">*</span>
           </span>
           <input
             name="company"
@@ -321,7 +321,7 @@ export function ContactForm({ defaultValues }: ContactFormProps) {
           <select
             name="inquiryType"
             defaultValue={defaultValues?.inquiryType ?? ""}
-            className={`${fieldBaseClass} border-haze bg-white`}
+            className={`${fieldBaseClass} border-hairline bg-white`}
           >
             <option value="">Select inquiry type</option>
             {inquiryTypes.map((item) => (
@@ -345,12 +345,12 @@ export function ContactForm({ defaultValues }: ContactFormProps) {
           <select
             name="productFamily"
             defaultValue={defaultValues?.productFamily ?? ""}
-            className={`${fieldBaseClass} border-haze bg-white`}
+            className={`${fieldBaseClass} border-hairline bg-white`}
           >
             <option value="">Select product family</option>
             {productFamilies.map((family) => (
-              <option key={family.slug} value={family.eyebrow}>
-                {family.eyebrow}
+              <option key={family.slug} value={family.title}>
+                {family.title}
               </option>
             ))}
             <option value="Other">Other</option>
@@ -363,7 +363,7 @@ export function ContactForm({ defaultValues }: ContactFormProps) {
           </span>
           <input
             name="quantity"
-            className={`${fieldBaseClass} border-haze`}
+            className={`${fieldBaseClass} border-hairline`}
             placeholder="Optional"
             defaultValue={defaultValues?.quantity}
           />
@@ -381,7 +381,7 @@ export function ContactForm({ defaultValues }: ContactFormProps) {
 
       <label className="block">
         <span className="mb-2 block text-sm font-medium text-graphite">
-          Requirement Details <span aria-hidden="true" className="text-rose-500">*</span>
+          Requirement Details <span aria-hidden="true" className="text-red-700">*</span>
         </span>
         <textarea
           name="message"
@@ -400,7 +400,7 @@ export function ContactForm({ defaultValues }: ContactFormProps) {
         <div
           ref={summaryRef}
           role="alert"
-          className="flex items-start gap-3 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="flex items-start gap-3 border border-red-700 px-4 py-3 text-sm text-red-700"
         >
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
           {state.message}

@@ -1,15 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getProductSlug, productFamilies } from "@/lib/product-families";
+import { productFamilies } from "@/lib/catalogue";
 import { siteConfig } from "@/lib/site";
 
-const staticRoutes = [
-  "",
-  "/about",
-  "/capabilities",
-  "/products",
-  "/quality",
-  "/contact",
-];
+const staticRoutes = ["", "/about", "/capabilities", "/products", "/quality", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -23,15 +16,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...productFamilies.flatMap((family) =>
-      family.details.map((product) => ({
-        url: new URL(
-          `/products/${family.slug}/${getProductSlug(product.name)}`,
-          siteConfig.url,
-        ).toString(),
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      })),
-    ),
   ];
 }

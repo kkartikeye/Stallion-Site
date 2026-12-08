@@ -1,310 +1,131 @@
-import { BusFront, Factory, TrainFront, Truck, type LucideIcon } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { CapabilityServices } from "@/components/capability-services";
-import { PageHero } from "@/components/page-hero";
-import { SectionHeading } from "@/components/section-heading";
+import { Figure } from "@/components/kit/dimension";
+import { PageHeader, Section } from "@/components/kit/page-header";
+import { Photo } from "@/components/kit/photo";
+import { RfqBand } from "@/components/kit/rfq-band";
+import { SpecTable } from "@/components/kit/spec-table";
+import { HubProof } from "@/components/hub-proof";
 import { createPageMetadata } from "@/lib/metadata";
+import {
+  assembliesSupplied,
+  castingMachining,
+  cncTurning,
+  conventionalMachines,
+  grinding,
+  heatTreatment,
+  machiningCentres,
+  sheetMetal,
+  splineRolling,
+  welding,
+  type Table,
+} from "@/lib/machines";
 
 export const metadata = createPageMetadata({
-  title: "Manufacturing Capabilities",
+  title: "Capabilities",
   description:
-    "CNC turning to Ø700 mm, machining centres, grinding, spline rolling, induction hardening, fibre-laser cutting, 400 t pressing, welding and assembly across two plants in Lucknow.",
+    "24 CNC turning and machining centres, Ø700 mm turning, induction hardening, a 400 t press, fibre-laser cutting and 32 welding sets across two plants in Lucknow.",
   path: "/capabilities",
-  image: "/images/machine-shop.png",
+  image: "/images/plant/machine-shop.jpg",
 });
 
-const applicationCards: Array<{
-  title: string;
-  description: string;
-  parts: string[];
-  icon: LucideIcon;
-}> = [
-  {
-    title: "Truck and heavy-duty vehicles",
-    description:
-      "Steering, clutch, driveline and wheel-end components for commercial-vehicle OEMs and their Tier-1 suppliers.",
-    parts: ["Steering columns", "Gear shift levers", "Crown wheels", "Wheel hubs"],
-    icon: Truck,
-  },
-  {
-    title: "Bus and passenger transport",
-    description:
-      "Steering column assemblies, pedal assemblies, clutch housings and door hinges for bus programmes.",
-    parts: ["Steering assemblies", "Pedal levers", "Clutch housings", "Hinges"],
-    icon: BusFront,
-  },
-  {
-    title: "Railway coaches",
-    description:
-      "Coach interior frames and the PAPIS box for coach factories, made to their drawings.",
-    parts: ["Partition and ceiling frames", "Luggage rack frames", "Grille and mesh guard frames", "PAPIS boxes"],
-    icon: TrainFront,
-  },
-  {
-    title: "Industrial and build-to-print",
-    description:
-      "Machined parts made to the customer's drawing, in carbon, alloy and stainless steel, SG iron and cast steel.",
-    parts: ["Valve bodies", "Machined flanges", "Stainless steel shafts", "Precision turned parts"],
-    icon: Factory,
-  },
+const figures = [
+  { value: "24", label: "CNC turning and machining" },
+  { value: "Ø700 mm", label: "Max. turning diameter" },
+  { value: "100 kW", label: "3 induction hardeners" },
+  { value: "400 t", label: "Largest press" },
+  { value: "32", label: "MIG and TIG welding sets" },
 ];
 
-const processCapabilities: Array<{
-  group: string;
-  rows: Array<{ process: string; capability: string; machines: string }>;
-}> = [
-  {
-    group: "Machining · Plant 1",
-    rows: [
-      {
-        process: "CNC vertical turning",
-        capability: "Up to Ø700 mm diameter and 800 mm height",
-        machines: "BFW BVL 700H, Diedesheim and Saginaw twin-spindle VTLs",
-      },
-      {
-        process: "CNC turning",
-        capability: "Up to Ø550 mm; shafts up to 1,000 mm long",
-        machines: "Okuma, HMT, LMW and Ace CNC lathes",
-      },
-      {
-        process: "Machining centres",
-        capability: "Vertical, up to 800 × 450 × 500 mm travel; horizontal, 400 × 400 mm pallet",
-        machines: "6 BFW Agni BMV 45 VMCs, Chiron FZ 12 W, Leadwell; Famup M400 HMC",
-      },
-      {
-        process: "Machining of castings",
-        capability: "SG iron and cast steel; bores to IT7 and Ra 1.6 µm; face runout 0.03 mm; hole position Ø0.10 mm",
-        machines: "VTLs and VMCs; Electronica CNC CMM",
-      },
-    ],
-  },
-  {
-    group: "Finishing and Heat Treatment · Plant 1",
-    rows: [
-      {
-        process: "Grinding",
-        capability: "Cylindrical up to Ø270 mm; angular-head with in-process gauging; centreless; surface",
-        machines: "Landis with Marposs gauging, Studer, Fortuna",
-      },
-      {
-        process: "Spline rolling and broaching",
-        capability: "Cold-rolled splines and serrations up to Ø63 mm; broaching up to Ø60 × 1,000 mm",
-        machines: "Praga 180 t spline roller; Klöckner broaches",
-      },
-      {
-        process: "Induction hardening",
-        capability: "Ø10–250 mm, case depth 0.5–7.0 mm; tempering and phosphating in-house",
-        machines: "3 CNC machines, 100 kW each (Inductotherm, Supertherm)",
-      },
-    ],
-  },
-  {
-    group: "Sheet Metal, Welding and Assembly · Plant 2",
-    rows: [
-      {
-        process: "Cutting",
-        capability: "Fibre laser; plasma up to 40 mm plate; shearing 10 mm × 3,100 mm",
-        machines: "Bodor 6 kW fibre laser, Hypertherm HD plasma, CNC shear",
-      },
-      {
-        process: "Pressing and bending",
-        capability: "Presses from 20 t to 400 t; press brake 160 t, 3 m; tube bending up to Ø70 mm",
-        machines: "Verson 400 t press, CNC press brake, 5-axis CNC tube bender",
-      },
-      {
-        process: "Welding",
-        capability: "MIG, TIG and long-reach spot welding",
-        machines: "ESAB MIG and TIG sets, 250 kVA spot welder",
-      },
-      {
-        process: "Assembly",
-        capability: "Steering columns, pedal assemblies, hinges and welded structures, with bought-out sheet-metal, rubber and plastic parts",
-        machines: "Fixtures built in our tool room",
-      },
-    ],
-  },
-];
+function Block({ title, note, table, children }: { title: string; note?: string; table?: Table; children?: React.ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <h3 className="text-xl text-steel">{title}</h3>
+      {note ? <p className="mt-2 max-w-2xl text-[0.9375rem] text-graphite">{note}</p> : null}
+      <div className="mt-4">{table ? <SpecTable table={table} caption={title} /> : null}</div>
+      {children}
+    </div>
+  );
+}
 
-const processShowcaseImages: Array<{
-  src: string;
-  alt: string;
-  label: string;
-  fit?: "contain" | "cover";
-  imageClassName?: string;
-  stageClassName?: string;
-}> = [
-  {
-    src: "/images/agni-gut.png",
-    alt: "Agni vertical machining centre on the Stallion Auto Parts shop floor with operator standing beside it",
-    label: "In-House CNC Machine",
-  },
-  {
-    src: "/images/shop-floor.png",
-    alt: "Operators working at machines on the Stallion Auto Parts shop floor",
-    label: "Machine Shop Floor",
-  },
-  {
-    src: "/images/heat-processing.jpg",
-    alt: "Industrial heat-processing operation with sparks on a metal component",
-    label: "Heat Processing",
-  },
-];
+const photoSizes = "(min-width: 1024px) 25vw, 50vw";
 
 export default function CapabilitiesPage() {
   return (
     <>
-      <PageHero
-        title="Capabilities"
-        description="Machining, grinding and heat treatment in Plant 1; sheet-metal fabrication, welding and assembly in Plant 2. A part goes from casting, forging, bar or sheet to a finished, inspected sub-assembly without leaving Stallion."
-        imageSrc="/images/machine-shop.png"
-        imageAlt="Machine shop floor with CNC and production equipment at Stallion Auto Parts"
-        imageLegend="Manufacturing Capabilities"
-      />
+      <PageHeader
+        label="Capabilities"
+        title="Machines and Capacities"
+        intro="Machining in Plant 1, sheet metal and welding in Plant 2. Every figure below is the machine's rated capacity."
+      >
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+          {figures.map((figure) => (
+            <Figure key={figure.label} value={figure.value} label={figure.label} size="md" />
+          ))}
+        </div>
+      </PageHeader>
 
-      <section className="section-space">
-        <div className="container-site">
-          <SectionHeading
-            eyebrow="Capability Overview"
-            title="Machines in Plants 1 and 2"
-            description="The process routes and main machines below are what we run today. Capacities are the largest part each machine takes."
+      <Section id="machining" label="Plant 1 · Machining" title="Turning, Machining, Grinding and Hardening" tone="paper">
+        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <Photo src="/images/machines/bfw-bvl-700h.jpg" alt="BFW BVL 700H CNC vertical turning lathe" caption="BFW BVL 700H VTL" ratio="aspect-[3/4]" sizes={photoSizes} />
+          <Photo src="/images/machines/bfw-agni-bmv-45.jpg" alt="BFW Agni BMV 45 vertical machining centre" caption="BFW BMV 45 Agni+ VMC" ratio="aspect-[3/4]" sizes={photoSizes} />
+          <Photo src="/images/machines/chiron-fz-12-w.jpg" alt="Chiron FZ 12 W twin-pallet machining centre" caption="Chiron FZ 12 W" ratio="aspect-[3/4]" sizes={photoSizes} />
+          <Photo src="/images/machines/induction-hardening.jpg" alt="CNC induction hardening machine" caption="Induction hardening" ratio="aspect-[3/4]" sizes={photoSizes} />
+        </div>
+
+        <div className="mt-14 space-y-14">
+          <Block title="CNC Turning" table={cncTurning} />
+          <Block
+            title="Machining Centres"
+            note="Travel up to 800 × 450 × 500 mm. One BFW VMC is reserved for new-part development and PPAP runs."
+            table={machiningCentres}
           />
-
-          <div className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-2">
-            <div className="overflow-hidden border border-hairline bg-white lg:row-span-2">
-              <div className="relative min-h-[320px] bg-bone sm:min-h-[420px] lg:h-full lg:min-h-[560px]">
-                <Image
-                  src={processShowcaseImages[0].src}
-                  alt={processShowcaseImages[0].alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <div className="inline-flex items-center border border-white/15 bg-steel px-4 py-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-bone backdrop-blur-sm">
-                    {processShowcaseImages[0].label}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid gap-5 lg:row-span-2 lg:grid-rows-2">
-              {processShowcaseImages.slice(1).map((image) => (
-                <div
-                  key={image.label}
-                  className="overflow-hidden border border-hairline bg-white"
-                >
-                  <div
-                    className={`relative min-h-[220px] bg-bone sm:min-h-[260px] lg:h-full ${image.stageClassName ?? "" }`}
-                  >
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 45vw"
-                      className={`${image.fit === "contain" ? "object-contain" : "object-cover"}     ${image.imageClassName ?? "" }`}
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-5">
-                      <div className="inline-flex items-center border border-white/15 bg-steel px-4 py-2 text-xs font-semibold font-mono uppercase tracking-[0.08em] text-bone backdrop-blur-sm">
-                        {image.label}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+          <Block title="Grinding" table={grinding} />
+          <Block title="Spline Rolling and Broaching" table={splineRolling} />
+          <Block title="Heat Treatment and Finishing" note="Coating through partners." table={heatTreatment} />
+          <Block title="Conventional Machines">
+            <ul className="mt-1 divide-y divide-hairline border-y border-hairline">
+              {conventionalMachines.map((item) => (
+                <li key={item} className="py-2.5 text-[0.9375rem] text-ink">{item}</li>
               ))}
-            </div>
+            </ul>
+          </Block>
+        </div>
+      </Section>
+
+      <Section id="castings" label="Casting machining" title="Machining Castings and Forgings">
+        <div className="mt-10">
+          <SpecTable table={castingMachining} caption="Casting machining capability" />
+        </div>
+        <div className="mt-16">
+          <p className="label">Proof · Wheel hubs</p>
+          <HubProof />
+        </div>
+      </Section>
+
+      <Section id="sheet-metal" label="Plant 2 · Sheet metal" title="Cutting, Pressing, Bending, Welding and Assembly" tone="paper">
+        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <Photo src="/images/machines/verson-400-t-press.jpg" alt="Verson 400 t mechanical press" caption="Verson 400 t press" ratio="aspect-[4/5]" sizes={photoSizes} />
+          <Photo src="/images/machines/bodor-fibre-laser.jpg" alt="Bodor CNC fibre laser cutting machine" caption="Bodor fibre laser" ratio="aspect-[4/5]" sizes={photoSizes} />
+          <Photo src="/images/machines/cnc-press-brake.jpg" alt="CNC hydraulic press brake" caption="CNC press brake, 160 t" ratio="aspect-[4/5]" sizes={photoSizes} />
+          <Photo src="/images/machines/cnc-hydraulic-shear.jpg" alt="CNC hydraulic shear" caption="CNC hydraulic shear" ratio="aspect-[4/5]" sizes={photoSizes} />
+          <Photo src="/images/machines/esab-mig-sets.jpg" alt="ESAB MIG welding sets" caption="ESAB MIG sets" ratio="aspect-[4/5]" sizes={photoSizes} />
+          <Photo src="/images/plant/welding-bay.jpg" alt="Welding bay at Plant 2" caption="Welding bay, Plant 2" ratio="aspect-[4/5]" sizes={photoSizes} />
+        </div>
+        <div className="mt-14 space-y-14">
+          <Block title="Sheet Metal and Tube" table={sheetMetal} />
+          <div className="grid grid-cols-1 gap-14">
+            <Block title="Welding" table={welding} />
+            <Block title="Assemblies Supplied">
+              <ul className="mt-1 divide-y divide-hairline border-y border-hairline">
+                {assembliesSupplied.map((item) => (
+                  <li key={item} className="py-2.5 text-[0.9375rem] text-ink">{item}</li>
+                ))}
+              </ul>
+            </Block>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="pb-14 sm:pb-16">
-        <div className="container-site">
-          <h2 className="text-2xl font-semibold tracking-tight text-steel md:text-3xl">
-            Process Capability and Main Machines
-          </h2>
-          <div className="mt-6 space-y-8">
-            {processCapabilities.map((group) => (
-              <div key={group.group}>
-                <div className="text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
-                  {group.group}
-                </div>
-                <div className="mt-3 overflow-x-auto border border-hairline bg-white">
-                  <table className="w-full min-w-[720px] text-left text-sm">
-                    <thead className="bg-bone text-xs font-semibold font-mono uppercase tracking-[0.08em] text-graphite">
-                      <tr>
-                        <th scope="col" className="w-[22%] px-4 py-3">Process</th>
-                        <th scope="col" className="w-[43%] px-4 py-3">Capability</th>
-                        <th scope="col" className="px-4 py-3">Main machines</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-hairline text-graphite">
-                      {group.rows.map((row) => (
-                        <tr key={row.process} className="align-top">
-                          <th scope="row" className="px-4 py-3 font-semibold text-ink">
-                            {row.process}
-                          </th>
-                          <td className="px-4 py-3 leading-6">{row.capability}</td>
-                          <td className="px-4 py-3 leading-6">{row.machines}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CapabilityServices />
-
-      <section className="section-space">
-        <div className="container-site">
-          <SectionHeading
-            eyebrow="Applications"
-            title="Where Our Parts Are Used"
-            description="The sectors we supply and typical parts for each."
-          />
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {applicationCards.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <div
-                  key={item.title}
-                  className="border border-hairline bg-white p-6"
-                >
-                  <div className="inline-flex h-12 w-12 items-center justify-center bg-steel text-white">
-                    <Icon className="h-5 w-5" strokeWidth={1.8} />
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-steel">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-graphite">{item.description}</p>
-                  <div className="mt-5 grid gap-2">
-                    {item.parts.map((part) => (
-                      <div key={part} className="flex items-start gap-2 text-sm text-graphite">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-mist" />
-                        <span>{part}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-8">
-            <Link
-              href="/products"
-              className="inline-flex items-center border border-haze px-5 py-3 text-sm font-medium text-ink transition hover:border-ink hover:bg-paper"
-            >
-              View Product Families
-            </Link>
-          </div>
-        </div>
-      </section>
+      <RfqBand />
     </>
   );
 }

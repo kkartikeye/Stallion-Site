@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { RouteScrollReset } from "@/components/route-scroll-reset";
-import { siteConfig } from "@/lib/site";
+import { plants, siteConfig } from "@/lib/site";
 
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -32,8 +32,9 @@ export const metadata: Metadata = {
   // a default here would point every other route (including 404s) at "/".
   keywords: [
     "Stallion Auto Parts",
-    "automotive components manufacturer Lucknow",
     "CNC machining Lucknow",
+    "defence components manufacturer",
+    "railway coach components",
     "commercial vehicle components India",
     "sheet metal fabrication Lucknow",
     "IATF 16949 certified supplier India",
@@ -80,7 +81,7 @@ export default function RootLayout({
     logo: new URL(siteConfig.logoPath, siteConfig.url).toString(),
     email: siteConfig.email,
     telephone: siteConfig.phoneHref,
-    address: siteConfig.plants.map((plant) => ({
+    address: plants.map((plant) => ({
       "@type": "PostalAddress",
       name: plant.name,
       streetAddress: plant.streetAddress,
@@ -108,9 +109,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <RouteScrollReset />
-        <Navbar />
+        <SiteHeader />
         <main>{children}</main>
-        <Footer />
+        <SiteFooter />
       </body>
     </html>
   );
